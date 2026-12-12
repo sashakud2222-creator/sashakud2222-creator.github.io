@@ -15,7 +15,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; font: 1rem/1.55 var(--font); color: var(--ink); background: var(--paper); }
+body { overflow-wrap: anywhere; margin: 0; font: 1rem/1.55 var(--font); color: var(--ink); background: var(--paper); }
 ::selection { background: var(--ball); color: var(--ink); }
 a { color: var(--court); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
 a:hover { color: var(--court-deep); text-decoration-thickness: 2px; }
@@ -30,7 +30,7 @@ a:hover { color: var(--court-deep); text-decoration-thickness: 2px; }
 .brand { display: inline-flex; align-items: center; gap: 0.5rem; color: #fff; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; text-decoration: none; min-height: 2.75rem; }
 .brand:hover { color: var(--ball); }
 .top ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; list-style: none; margin: 0; padding: 0; }
-.top nav a { display: inline-block; color: #fff; text-decoration: none; padding-block: 0.6rem; font-weight: 600; font-size: 0.95rem; }
+.top nav a { display: inline-block; min-height: 44px; color: #fff; text-decoration: none; padding-block: 0.6rem; font-weight: 600; font-size: 0.95rem; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--ball); box-shadow: inset 0 -2px 0 currentColor; }
 .top :focus-visible { outline-color: var(--ball); }
 
@@ -49,7 +49,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 legend, label { font-weight: 650; font-size: 0.95rem; }
 .segs legend { margin-bottom: 0.4rem; }
 .segs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
-.seg { position: relative; }
+.seg { position: relative; min-width: 0; }
 .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .seg span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.35rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; background: var(--paper); }
 .seg input:checked + span { background: var(--court-deep); color: #fff; border-color: var(--court-deep); }
@@ -88,7 +88,7 @@ button.quiet { border-color: var(--line); color: var(--ink-2); }
 .facts dt { font-size: 0.82rem; color: var(--ink-2); }
 .facts dd { margin: 0; font-weight: 750; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 .rounds { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
-.round { background: var(--court-deep); color: #fff; border-radius: var(--radius); padding: 0.7rem 0.9rem 0.8rem; break-inside: avoid; }
+.round { min-width: 0; background: var(--court-deep); color: #fff; border-radius: var(--radius); padding: 0.7rem 0.9rem 0.8rem; break-inside: avoid; }
 .round h3 { margin: 0 0 0.35rem; font-size: 0.95rem; letter-spacing: 0.02em; color: var(--ball); }
 .courts { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .courts tr { border-top: 1px solid rgb(255 255 255 / 0.35); }
@@ -104,9 +104,13 @@ button.quiet { border-color: var(--line); color: var(--ink-2); }
 .sit span { font-weight: 700; color: var(--ball); margin-right: 0.35rem; }
 @media (max-width: 34rem) {
   /* Stack each match: court label, side A + score, side B + score */
-  .courts tr { display: grid; grid-template-columns: 1fr auto; padding-block: 0.3rem; }
+  .courts tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-block: 0.3rem; }
   .courts th { grid-column: 1 / -1; padding: 0.2rem 0 0; }
+  .courts, .courts tbody { display: block; }
   .courts .vs { display: none; }
+  .courts .score { width: 3.25rem; }
+  .courts input { width: 2.75rem; }
+  .courts .side:last-child { border-top: 1px solid rgb(255 255 255 / 0.22); }
   .courts .side:last-child { text-align: left; grid-row: 3; grid-column: 1; }
   .courts td:nth-of-type(1) { grid-row: 2; grid-column: 1; }
   .courts td:nth-of-type(2) { grid-row: 2; grid-column: 2; }
@@ -145,7 +149,7 @@ button.quiet { border-color: var(--line); color: var(--ink-2); }
   .top, .foot, .no-print, .skip, .actions { display: none !important; }
   main { padding: 0; }
   .lead p { font-size: 10pt; }
-  .round { background: #fff; color: #000; border: 1px solid #000; padding: 4pt 6pt; }
+  .round { min-width: 0; background: #fff; color: #000; border: 1px solid #000; padding: 4pt 6pt; }
   .round h3, .sit span { color: #000; }
   .courts tr { border-top: 1px solid #999; }
   .courts th, .courts .vs, .sit { color: #333; }
@@ -179,8 +183,23 @@ button.quiet { border-color: var(--line); color: var(--ink-2); }
   .chart th, .chart td { padding: 0.45rem 0.4rem; }
   .chart .vs { margin-inline: 0.15rem; }
 }
-@media (min-width: 48rem) {
-  /* Desktop board: keep each match compact instead of stretching sides to the edges */
-  .courts { width: auto; min-width: 36rem; }
-  .courts .side { min-width: 11rem; }
+@media screen and (max-width: 68rem) {
+  .chart, .chart tbody, .chart tr, .chart tbody th, .chart caption { display: block; width: 100%; }
+  .chart thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  .chart caption { padding: .6rem; }
+  .chart tbody th { background: var(--court-deep); color: white; text-align: left; }
+  .chart tbody th::before { content: 'Round '; }
+  .chart td { display: block; white-space: normal; }
+  .chart td::before { content: attr(data-label); display: inline-block; min-width: 5rem; font-weight: 650; }
+  .chart b { min-width: 1.2em; }
+  .chart .box { display: none; }
+}
+@media print {
+  .chart .box { width: 1.25rem; margin-left: 2pt; }
+}
+@media screen and (max-width: 34rem) {
+  .top ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .75rem; }
+  .out-head .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .out-head button { padding-inline: .5rem; }
+  .gen { padding: clamp(.5rem, 4vw, 1.25rem); }
 }

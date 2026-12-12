@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mixed Doubles Round Robin Generator – rotating partners</title>
-<meta name="description" content="Mixed doubles round robin for pickleball, tennis or badminton: every team one man and one woman, partners rotate, uneven numbers handled with fair sit-outs. Printable, free, no sign-up.">
+<meta name="description" content="Print a mixed doubles rotation for pickleball, tennis or badminton. Pair one man with one woman and share sit-outs within each group.">
 <link rel="canonical" href="https://sashakud2222-creator.github.io/mixed-doubles-round-robin/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FairCourts">
 <meta property="og:title" content="Mixed Doubles Round Robin Generator – rotating partners">
-<meta property="og:description" content="Mixed doubles round robin for pickleball, tennis or badminton: every team one man and one woman, partners rotate, uneven numbers handled with fair sit-outs. Printable, free, no sign-up.">
+<meta property="og:description" content="Print a mixed doubles rotation for pickleball, tennis or badminton. Pair one man with one woman and share sit-outs within each group.">
 <meta property="og:url" content="https://sashakud2222-creator.github.io/mixed-doubles-round-robin/">
 <meta property="og:image" content="https://sashakud2222-creator.github.io/og.png">
 <meta name="theme-color" content="#123a5c">
@@ -41,14 +41,14 @@
     <label class="seg"><input type="radio" name="format" value="rotating"><span>Rotating partners</span></label><label class="seg"><input type="radio" name="format" value="mixed" checked><span>Mixed doubles</span></label><label class="seg"><input type="radio" name="format" value="fixed"><span>Fixed teams</span></label><label class="seg"><input type="radio" name="format" value="singles"><span>Singles</span></label>
   </fieldset>
   <div class="grid">
-    <div class="field only-not-mixed"><label for="names" id="names-label">Player names, one per line</label>
+    <div class="field only-not-mixed"><label for="names" id="names-label">Player names, one per line or comma-separated</label>
       <textarea id="names" name="names" rows="6" autocomplete="off" spellcheck="false" placeholder="Optional. Leave empty to use numbers."></textarea></div>
     <div class="field only-not-mixed narrow"><label for="count" id="count-label">or number of players</label>
       <input id="count" name="count" type="number" inputmode="numeric" min="2" max="64" value="8"></div>
-    <div class="field only-mixed"><label for="men">Men, one per line</label>
+    <div class="field only-mixed"><label for="men">Men, one per line or comma-separated</label>
       <textarea id="men" name="men" rows="5" autocomplete="off" spellcheck="false" placeholder="Optional"></textarea>
       <label for="menCount" class="sub">or number of men</label><input id="menCount" name="menCount" type="number" inputmode="numeric" min="0" max="32" value="4"></div>
-    <div class="field only-mixed"><label for="women">Women, one per line</label>
+    <div class="field only-mixed"><label for="women">Women, one per line or comma-separated</label>
       <textarea id="women" name="women" rows="5" autocomplete="off" spellcheck="false" placeholder="Optional"></textarea>
       <label for="womenCount" class="sub">or number of women</label><input id="womenCount" name="womenCount" type="number" inputmode="numeric" min="0" max="32" value="4"></div>
   </div>
@@ -57,15 +57,16 @@
     <div class="field narrow"><label for="rounds">Rounds</label><input id="rounds" name="rounds" type="number" inputmode="numeric" min="1" max="60" value="7"></div>
     <div class="field narrow"><label for="minutes">Minutes a game</label><input id="minutes" name="minutes" type="number" inputmode="numeric" min="1" max="90" value="12"></div>
     <div class="field"><label for="scoring">Rank by</label><select id="scoring" name="scoring">
-      <option value="wins" selected>Games won</option>
-      <option value="points">Total points (Americano)</option></select></div>
+      <option value="wins" selected>Win percentage</option>
+      <option value="points">Points per game</option>
+      <option value="total">Total points (Americano)</option></select></div>
   </div>
   <p id="rr-hint" class="hint" aria-live="polite"></p>
-  <p id="rr-msg" class="error" role="alert"></p>
-  <button type="submit" class="go">Make the schedule</button>
+  <p id="rr-msg" tabindex="-1" class="error" role="alert"></p>
+  <button type="submit" class="go" disabled>Make the schedule</button>
   <noscript><p class="error">The generator needs JavaScript. The <a href="/charts/">printable charts</a> work without it.</p></noscript>
 </form>
-<section id="rr-out" class="out" aria-live="polite" hidden></section>
+<section id="rr-out" class="out" hidden></section>
 <section class="prose faq no-print"><h2>Questions organisers ask</h2><h3>How does a mixed doubles round robin rotate?</h3><p>Each round, every court has two teams of one man and one woman. Partners change every round so each man plays with as many different women as possible, and the other way round.</p><h3>What if there are more men than women?</h3><p>The extra players share the sit-outs evenly within their group. With 6 men and 4 women on 2 courts, all 4 women play every round and the men take turns sitting out.</p></section>
 </main>
 <footer class="foot no-print"><div class="wrap">

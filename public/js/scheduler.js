@@ -79,7 +79,7 @@ function makeCounter(n) {
   return { P, O, apply };
 }
 
-function attempt({ n, courts, rounds, format, gender }, rand) {
+function attempt({ n, courts, rounds, format, gender }, rand, budget) {
   const size = format === 'rotating' || format === 'mixed' ? 2 : 1;
   const per = size * 2;
   const byes = new Array(n).fill(0);
@@ -113,9 +113,11 @@ function attempt({ n, courts, rounds, format, gender }, rand) {
   for (const rd of sched) for (const ct of rd.courts) cost += cnt.apply(ct, size, 1);
   const seats = courts * per;
   let improved = true;
-  while (improved) {
+  while (improved && budget.left > 0) {
     improved = false;
     for (const rd of sched) {
+      if (budget.left <= 0) break; // out of work: keep the (valid) schedule as improved so far
+      budget.left -= (seats * (seats - 1)) / 2;
       for (let x = 0; x < seats; x++) {
         for (let y = x + 1; y < seats; y++) {
           const cx = Math.floor(x / per), cy = Math.floor(y / per);
@@ -140,17 +142,23 @@ function attempt({ n, courts, rounds, format, gender }, rand) {
   return { size, rounds: sched, cost };
 }
 
+// Work cap in seat-swap evaluations, so big inputs (64 players, 60 rounds) take ~0.3-0.5 s in desktop Node
+// instead of 3-4 s (which froze phones). Counted, not timed, so results stay deterministic per seed.
+export const DEFAULT_WORK = 5e5;
+
 // Main entry. players: number of entries; gender only for 'mixed'. Deterministic for a given seed.
-export function generate({ n, courts, rounds, format = 'rotating', gender = [], seed = 1, attempts }) {
+export function generate({ n, courts, rounds, format = 'rotating', gender = [], seed = 1, attempts, work = DEFAULT_WORK }) {
   if (!Number.isInteger(n) || n < 2) throw new Error('Need at least 2 entries.');
+  if (!Number.isInteger(courts) || courts < 1) throw new Error('Courts must be at least 1.');
   const c = usableCourts({ n, courts, format, gender });
   if (!c) throw new Error(format === 'mixed' ? 'Mixed doubles needs at least 2 men and 2 women.' : format === 'rotating' ? 'Doubles needs at least 4 players.' : 'Need at least 2 entries.');
   if (!Number.isInteger(rounds) || rounds < 1) throw new Error('Rounds must be at least 1.');
   const tries = attempts ?? Math.max(6, Math.min(60, Math.floor(6000 / (n * rounds))));
   const rand = rng(seed);
+  const budget = { left: work };
   let best = null;
-  for (let t = 0; t < tries; t++) {
-    const s = attempt({ n, courts: c, rounds, format, gender }, rand);
+  for (let t = 0; t < tries && (t === 0 || budget.left > 0); t++) {
+    const s = attempt({ n, courts: c, rounds, format, gender }, rand, budget);
     if (!best || s.cost < best.cost) best = s;
   }
   return { size: best.size, courts: c, rounds: best.rounds };

@@ -19,7 +19,8 @@ const server = createServer(async (req, res) => {
     res.writeHead(404, { 'content-type': 'text/html' }).end(await readFile(join(ROOT, '404.html')));
   }
 }).listen(0);
-const BASE = `http://localhost:${server.address().port}`;
+// E2E_BASE=https://... runs the same checks against a deployed copy.
+const BASE = process.env.E2E_BASE || `http://localhost:${server.address().port}`;
 const axeSrc = await readFile(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
 const SHOTS = new URL('./screenshots/', import.meta.url);
 await mkdir(SHOTS, { recursive: true });
@@ -188,6 +189,130 @@ await check('keyboard: tab reaches format, fields and generate; Enter generates'
   assert.ok(await page.locator('.round').count() > 0);
   const focused = await page.evaluate(() => document.activeElement.tagName);
   assert.equal(focused, 'H2'); // focus moves to the result heading
+});
+
+// ---- Regressions from QA-REPORT.md
+await check('huge player count does not freeze the tab; 0 courts says so', async () => {
+  const page = await newPage();
+  await page.goto(BASE + '/');
+  await page.fill('#count', '99999999', { timeout: 5000 }); // used to allocate 10^8 names on every keystroke
+  await page.click('button.go', { timeout: 5000 });
+  assert.match(await page.locator('#rr-msg').innerText(), /Up to 64/);
+  await page.fill('#count', '8'); await page.fill('#courts', '0');
+  await page.click('button.go');
+  assert.match(await page.locator('#rr-msg').innerText(), /Courts must be at least 1/);
+  assert.deepEqual(page.errors, []);
+});
+
+await check('changing "Rank by" after scoring re-ranks without losing scores', async () => {
+  const page = await newPage();
+  await page.goto(BASE + '/');
+  await page.click('button.go');
+  await page.locator('input[data-r]').nth(0).fill('11'); await page.locator('input[data-r]').nth(1).fill('3');
+  await page.selectOption('#scoring', 'points');
+  assert.match(await page.locator('#st-body').innerText(), /points per game/);
+  assert.equal(await page.locator('input[data-r]').nth(0).inputValue(), '11');
+  await page.reload();
+  assert.match(await page.locator('#st-body').innerText(), /points per game/);
+});
+
+await check('each generator page keeps its own saved schedule', async () => {
+  const page = await newPage();
+  await page.goto(BASE + '/');
+  await page.click('button.go');
+  await page.goto(BASE + '/mixed-doubles-round-robin/');
+  assert.equal(await page.locator('input[name=format]:checked').getAttribute('value'), 'mixed');
+  assert.equal(await page.locator('#rr-out').isHidden(), true);
+  await page.goto(BASE + '/padel-americano/');
+  assert.equal(await page.inputValue('#scoring'), 'points');
+  await page.goto(BASE + '/?utm_source=x'); // unrelated query must not hide the saved schedule
+  assert.equal(await page.locator('#rr-out').isVisible(), true);
+  await page.goto(BASE + '/?format=bogus');
+  assert.equal(await page.locator('input[name=format]:checked').getAttribute('value'), 'rotating');
+});
+
+await check('tampered localStorage is dropped, never rendered as HTML', async () => {
+  const page = await newPage();
+  await page.goto(BASE + '/');
+  const good = { settings: { format: 'rotating' }, labels: ['a', 'b', 'c', 'd'], scores: {}, schedule: { size: 2, courts: 1, rounds: [{ courts: [[0, 1, 2, 3]], sit: [] }] } };
+  for (const bad of ['{oops', '[1]', JSON.stringify({ ...good, schedule: { ...good.schedule, courts: '<img src=x onerror="window.__x=1">' } }),
+    JSON.stringify({ ...good, scores: { '0-0': ['<img src=x onerror="window.__x=1">', '1'] } }), JSON.stringify({ ...good, scores: null }),
+    JSON.stringify({ ...good, schedule: { ...good.schedule, rounds: [] } })]) {
+    await page.evaluate(v => localStorage.setItem('faircourts:v1', v), bad);
+    await page.reload();
+    assert.equal(await page.evaluate(() => window.__x), undefined);
+    assert.equal(await page.locator('#rr-out').isHidden(), true, bad.slice(0, 60));
+    assert.equal(await page.evaluate(() => localStorage.getItem('faircourts:v1')), null);
+  }
+  await page.evaluate(v => localStorage.setItem('faircourts:v1', v), JSON.stringify(good));
+  await page.reload();
+  assert.equal(await page.locator('.round').count(), 1); // the real shape still restores
+  assert.deepEqual(page.errors, []);
+});
+
+await check('a second Generate or chart prefill cannot discard scores silently', async () => {
+  const page = await newPage();
+  await page.goto(BASE + '/');
+  await page.click('button.go');
+  await page.locator('input[data-r]').nth(0).fill('11');
+  await page.locator('input[data-r]').nth(1).fill('7');
+  await page.selectOption('#scoring', 'total');
+  assert.match(await page.locator('#st-body').innerText(), /total points/);
+  assert.deepEqual(await page.locator('.st tbody tr td:first-child').allTextContents(), ['1','1','3','3','–','–','–','–']);
+  for (const p of ['', '/?players=12&courts=3']) {
+    if (p) await page.goto(BASE + p);
+    let asked = false;
+    page.once('dialog', d => { asked = true; return d.dismiss(); });
+    await page.click('button.go');
+    assert.ok(asked);
+    await page.goto(BASE + '/');
+    assert.equal(await page.locator('input[data-r]').first().inputValue(), '11');
+  }
+  assert.deepEqual(page.errors, []);
+});
+
+await check('blocked storage, input validation, mixed group fairness', async () => {
+  const page = await newPage();
+  await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+  await page.goto(BASE + '/mixed-doubles-round-robin/');
+  await page.fill('#menCount', '6');
+  await page.fill('#rounds', '2.5');
+  await page.click('button.go');
+  assert.match(await page.locator('#rr-msg').innerText(), /Rounds/);
+  await page.fill('#rounds', '6');
+  await page.fill('#minutes', '0');
+  await page.click('button.go');
+  assert.match(await page.locator('#rr-msg').innerText(), /minutes/);
+  await page.fill('#minutes', '10');
+  await page.click('button.go');
+  assert.match(await page.locator('#rr-msg').innerText(), /Could not save/);
+  assert.match(await page.locator('.facts').innerText(), /Men 2, women 0/);
+  page.once('dialog', d => d.accept());
+  await page.click('[data-act=clear]');
+  assert.ok(await page.locator('#rr-out').isHidden());
+  assert.deepEqual(page.errors, []);
+});
+
+await check('200% text on narrow phones and landscape, including mixed & padel', async () => {
+  const page = await newPage();
+  for (const width of [320, 812]) {
+    await page.setViewportSize({width, height: width === 320 ? 700 : 375});
+    for (const p of ['/', '/mixed-doubles-round-robin/', '/padel-americano/', '/charts/16-players-4-courts/']) {
+      await page.goto(BASE + p);
+      await page.addStyleTag({ content: 'html{font-size:200%}' });
+      if (!p.startsWith('/charts/')) await page.click('button.go');
+      assert.ok(await noOverflow(page), width + ' ' + p);
+    }
+  }
+});
+
+await check('without JavaScript the form cannot send player names', async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto(BASE + '/');
+  assert.ok(await page.locator('button.go').isDisabled());
+  await page.fill('#names', 'Private');
+  await page.locator('#courts').press('Enter');
+  assert.equal(page.url(), BASE + '/');
 });
 
 await browser.close();

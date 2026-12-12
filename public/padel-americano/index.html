@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Padel Americano Generator – fair rotation and points table</title>
-<meta name="description" content="Free padel Americano generator: rotating partners on any number of courts, fair sit-outs for odd numbers, points-based standings, printable. Runs in your browser, no app or sign-up.">
+<meta name="description" content="Print a padel Americano rotation, share sit-outs and track standings by points per game or total points. Free, no account needed.">
 <link rel="canonical" href="https://sashakud2222-creator.github.io/padel-americano/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FairCourts">
 <meta property="og:title" content="Padel Americano Generator – fair rotation and points table">
-<meta property="og:description" content="Free padel Americano generator: rotating partners on any number of courts, fair sit-outs for odd numbers, points-based standings, printable. Runs in your browser, no app or sign-up.">
+<meta property="og:description" content="Print a padel Americano rotation, share sit-outs and track standings by points per game or total points. Free, no account needed.">
 <meta property="og:url" content="https://sashakud2222-creator.github.io/padel-americano/">
 <meta property="og:image" content="https://sashakud2222-creator.github.io/og.png">
 <meta name="theme-color" content="#123a5c">
@@ -17,7 +17,7 @@
 
 
 <link rel="stylesheet" href="/css/site.css">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Padel Americano Generator","url":"https://sashakud2222-creator.github.io/padel-americano/","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a padel Americano?","acceptedAnswer":{"@type":"Answer","text":"A social format where partners change every round and each player collects the points their team wins. Matches are usually a fixed number of points (often 16, 24 or 32) or a fixed time. The player with the most points at the end wins."}},{"@type":"Question","name":"How is Americano scored here?","acceptedAnswer":{"@type":"Answer","text":"Choose \"Total points (Americano)\". Enter the points each team won in each match. The table ranks players by points per game, then point difference, so a player who sat out a round is not behind just for playing less."}},{"@type":"Question","name":"What about Mexicano?","acceptedAnswer":{"@type":"Answer","text":"Mexicano pairs players each round based on the current standings, so it needs scores before the next round is drawn. It is not supported yet; this page makes a fixed Americano schedule in advance."}}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Padel Americano Generator","url":"https://sashakud2222-creator.github.io/padel-americano/","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a padel Americano?","acceptedAnswer":{"@type":"Answer","text":"A social format where partners change every round and each player collects the points their team wins. Matches are usually a fixed number of points (often 16, 24 or 32) or a fixed time. The player with the most points at the end wins."}},{"@type":"Question","name":"How is Americano scored here?","acceptedAnswer":{"@type":"Answer","text":"Enter each team’s points. The default compares points per game to account for sit-outs. Choose “Total points (Americano)” to add up all points instead. Playing more games can then give a player an advantage."}},{"@type":"Question","name":"What about Mexicano?","acceptedAnswer":{"@type":"Answer","text":"Mexicano pairs players each round based on the current standings, so it needs scores before the next round is drawn. It is not supported yet; this page makes a fixed Americano schedule in advance."}}]}]</script>
 <script type="module" src="/js/app.js"></script>
 <script src="/js/site.js" defer></script>
 
@@ -41,14 +41,14 @@
     <label class="seg"><input type="radio" name="format" value="rotating" checked><span>Rotating partners</span></label><label class="seg"><input type="radio" name="format" value="mixed"><span>Mixed doubles</span></label><label class="seg"><input type="radio" name="format" value="fixed"><span>Fixed teams</span></label><label class="seg"><input type="radio" name="format" value="singles"><span>Singles</span></label>
   </fieldset>
   <div class="grid">
-    <div class="field only-not-mixed"><label for="names" id="names-label">Player names, one per line</label>
+    <div class="field only-not-mixed"><label for="names" id="names-label">Player names, one per line or comma-separated</label>
       <textarea id="names" name="names" rows="6" autocomplete="off" spellcheck="false" placeholder="Optional. Leave empty to use numbers."></textarea></div>
     <div class="field only-not-mixed narrow"><label for="count" id="count-label">or number of players</label>
       <input id="count" name="count" type="number" inputmode="numeric" min="2" max="64" value="8"></div>
-    <div class="field only-mixed"><label for="men">Men, one per line</label>
+    <div class="field only-mixed"><label for="men">Men, one per line or comma-separated</label>
       <textarea id="men" name="men" rows="5" autocomplete="off" spellcheck="false" placeholder="Optional"></textarea>
       <label for="menCount" class="sub">or number of men</label><input id="menCount" name="menCount" type="number" inputmode="numeric" min="0" max="32" value="4"></div>
-    <div class="field only-mixed"><label for="women">Women, one per line</label>
+    <div class="field only-mixed"><label for="women">Women, one per line or comma-separated</label>
       <textarea id="women" name="women" rows="5" autocomplete="off" spellcheck="false" placeholder="Optional"></textarea>
       <label for="womenCount" class="sub">or number of women</label><input id="womenCount" name="womenCount" type="number" inputmode="numeric" min="0" max="32" value="4"></div>
   </div>
@@ -57,16 +57,17 @@
     <div class="field narrow"><label for="rounds">Rounds</label><input id="rounds" name="rounds" type="number" inputmode="numeric" min="1" max="60" value="7"></div>
     <div class="field narrow"><label for="minutes">Minutes a game</label><input id="minutes" name="minutes" type="number" inputmode="numeric" min="1" max="90" value="12"></div>
     <div class="field"><label for="scoring">Rank by</label><select id="scoring" name="scoring">
-      <option value="wins">Games won</option>
-      <option value="points" selected>Total points (Americano)</option></select></div>
+      <option value="wins">Win percentage</option>
+      <option value="points" selected>Points per game</option>
+      <option value="total">Total points (Americano)</option></select></div>
   </div>
   <p id="rr-hint" class="hint" aria-live="polite"></p>
-  <p id="rr-msg" class="error" role="alert"></p>
-  <button type="submit" class="go">Make the schedule</button>
+  <p id="rr-msg" tabindex="-1" class="error" role="alert"></p>
+  <button type="submit" class="go" disabled>Make the schedule</button>
   <noscript><p class="error">The generator needs JavaScript. The <a href="/charts/">printable charts</a> work without it.</p></noscript>
 </form>
-<section id="rr-out" class="out" aria-live="polite" hidden></section>
-<section class="prose faq no-print"><h2>Questions organisers ask</h2><h3>What is a padel Americano?</h3><p>A social format where partners change every round and each player collects the points their team wins. Matches are usually a fixed number of points (often 16, 24 or 32) or a fixed time. The player with the most points at the end wins.</p><h3>How is Americano scored here?</h3><p>Choose &quot;Total points (Americano)&quot;. Enter the points each team won in each match. The table ranks players by points per game, then point difference, so a player who sat out a round is not behind just for playing less.</p><h3>What about Mexicano?</h3><p>Mexicano pairs players each round based on the current standings, so it needs scores before the next round is drawn. It is not supported yet; this page makes a fixed Americano schedule in advance.</p></section>
+<section id="rr-out" class="out" hidden></section>
+<section class="prose faq no-print"><h2>Questions organisers ask</h2><h3>What is a padel Americano?</h3><p>A social format where partners change every round and each player collects the points their team wins. Matches are usually a fixed number of points (often 16, 24 or 32) or a fixed time. The player with the most points at the end wins.</p><h3>How is Americano scored here?</h3><p>Enter each team’s points. The default compares points per game to account for sit-outs. Choose “Total points (Americano)” to add up all points instead. Playing more games can then give a player an advantage.</p><h3>What about Mexicano?</h3><p>Mexicano pairs players each round based on the current standings, so it needs scores before the next round is drawn. It is not supported yet; this page makes a fixed Americano schedule in advance.</p></section>
 </main>
 <footer class="foot no-print"><div class="wrap">
   <p>FairCourts makes fair round-robin rotations for social pickleball, padel, tennis and badminton. Free, no account. Your names and scores stay in your browser.</p>

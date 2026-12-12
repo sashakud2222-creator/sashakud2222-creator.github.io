@@ -1,6 +1,10 @@
 import { generate, stats, fullRounds, usableCourts } from './scheduler.js';
 
-const KEY = 'faircourts:v1'; // everything stays in this browser's localStorage
+// Everything stays in this browser's localStorage. One slot per generator page, so the mixed and padel
+// pages do not restore (and show) the home page's format, scoring and schedule.
+const PAGE = location.pathname.match(/\/(mixed-doubles-round-robin|padel-americano)\/?$/)?.[1];
+const KEY = PAGE ? `faircourts:v1:${PAGE}` : 'faircourts:v1';
+const FORMATS = ['rotating', 'mixed', 'fixed', 'singles'];
 const form = document.getElementById('rr-form');
 const out = document.getElementById('rr-out');
 const msg = document.getElementById('rr-msg');
@@ -14,9 +18,9 @@ let state = null; // { settings, labels, gender, schedule, scores }
 function readForm() {
   const f = new FormData(form);
   const format = f.get('format');
-  const int = (k, d) => { const v = parseInt(f.get(k), 10); return Number.isFinite(v) ? v : d; };
+  const int = (k, d) => { const v = Number(f.get(k)); return Number.isInteger(v) ? v : d; };
   return {
-    format, courts: int('courts', 0), rounds: int('rounds', 0), minutes: int('minutes', 12),
+    format, courts: int('courts', 0), rounds: int('rounds', 0), minutes: int('minutes', 0),
     scoring: f.get('scoring'), names: f.get('names') || '', men: f.get('men') || '', women: f.get('women') || '',
     count: int('count', 0), menCount: int('menCount', 0), womenCount: int('womenCount', 0),
   };
@@ -24,7 +28,11 @@ function readForm() {
 
 // Returns { labels, gender } or throws a user-facing message.
 function entries(s) {
-  const fill = (list, count, word) => list.length ? list : Array.from({ length: count }, (_, i) => `${word} ${i + 1}`);
+  const fill = (list, count, word) => {
+    if (list.length) return list;
+    if (count > 64) throw new Error('Up to 64 entries are supported.'); // before allocating: a typo like 99999999 froze the tab
+    return Array.from({ length: Math.max(0, count) }, (_, i) => `${word} ${i + 1}`);
+  };
   let labels, gender = [];
   if (s.format === 'mixed') {
     const m = fill(lines(s.men), s.menCount, 'Man'), w = fill(lines(s.women), s.womenCount, 'Woman');
@@ -46,7 +54,7 @@ function entries(s) {
 function updateHint() {
   const s = readForm();
   form.dataset.format = s.format;
-  $('#names-label').textContent = s.format === 'fixed' ? 'Teams, one per line' : 'Player names, one per line';
+  $('#names-label').textContent = s.format === 'fixed' ? 'Teams, one per line or comma-separated' : 'Player names, one per line or comma-separated';
   $('#count-label').textContent = s.format === 'fixed' ? 'or number of teams' : 'or number of players';
   // When names are typed, the count fields just mirror them.
   for (const [list, field] of [[s.names, 'count'], [s.men, 'menCount'], [s.women, 'womenCount']]) {
@@ -59,13 +67,13 @@ function updateHint() {
   const n = e.labels.length;
   const fmt = s.format, gender = e.gender;
   const c = usableCourts({ n, courts: s.courts, format: fmt, gender });
-  if (!n || !c) { hint.textContent = ''; return; }
+  if (!n || !c || s.minutes < 1 || s.minutes > 90) { hint.textContent = ''; return; }
   const full = fullRounds({ n, courts: s.courts, format: fmt, gender });
   const per = fmt === 'rotating' || fmt === 'mixed' ? 4 : 2;
   const sit = fmt === 'mixed' ? n - c * 4 : n - c * per;
   const what = fmt === 'rotating' ? 'partner everyone once' : fmt === 'mixed' ? 'partner every opposite-gender player once' : 'play everyone once';
   hint.textContent = `${c} court${c > 1 ? 's' : ''} in use, ${sit} sitting out each round. ` +
-    `${full} rounds lets everyone ${what} (about ${Math.round(full * s.minutes / 5) * 5} min at ${s.minutes} min a game).` +
+    `${s.rounds > 0 && s.rounds <= 60 ? s.rounds * s.minutes + " min of play. " : ""}To ${what}, allow at least ${full} rounds. Check the result for repeats.` +
     (c < s.courts ? ` Not enough players to fill ${s.courts} courts.` : '');
 }
 
@@ -75,7 +83,12 @@ function run(seed) {
   try {
     const { labels, gender } = entries(s);
     if (s.rounds > 60) throw new Error('Up to 60 rounds are supported.');
+    if (s.minutes < 1 || s.minutes > 90) throw new Error('Enter 1 to 90 whole minutes per game.');
+    if (s.courts > 16) throw new Error('Up to 16 courts are supported.');
     const schedule = generate({ n: labels.length, courts: s.courts, rounds: s.rounds, format: s.format, gender, seed });
+    const previous = state || loadSaved();
+    if (previous && Object.values(previous.scores).some(pair => pair.some(Boolean)) &&
+        !confirm('A new schedule replaces your saved scores on this page. Continue?')) return;
     state = { settings: s, labels, gender, seed, schedule, scores: {} };
     save();
     render();
@@ -83,6 +96,7 @@ function run(seed) {
     out.querySelector('h2')?.focus();
   } catch (err) {
     msg.textContent = err.message;
+    msg.focus();
   }
 }
 
@@ -97,11 +111,18 @@ function render() {
   const isDoubles = schedule.size === 2;
   const byeSpread = Math.max(...st.byes) - Math.min(...st.byes);
 
+  function byesFor(group) {
+    const b = st.byes.filter((_, i) => state.gender[i] === group);
+    return Math.min(...b) === Math.max(...b) ? b[0] : `${Math.min(...b)}–${Math.max(...b)}`;
+  }
   const facts = [
     isDoubles && ['Repeat partners', st.repeatPartners === 0 ? 'none' : `${st.repeatPartners}`],
     ['Most games vs. the same opponent', st.maxOpp],
     ['Games each', st.gamesMin === st.gamesMax ? st.gamesMin : `${st.gamesMin}–${st.gamesMax}`],
-    st.byes.some(Boolean) && ['Sit-outs each', byeSpread ? `${Math.min(...st.byes)}–${Math.max(...st.byes)}` : Math.max(...st.byes)],
+    settings.format === 'mixed' && Array.isArray(state.gender) && state.gender.length === n &&
+      state.gender.includes('m') && state.gender.includes('f') && st.byes.some(Boolean) &&
+      ['Sit-outs per player', `Men ${byesFor('m')}, women ${byesFor('f')}`],
+    settings.format !== 'mixed' && st.byes.some(Boolean) && ['Sit-outs each', byeSpread ? `${Math.min(...st.byes)}–${Math.max(...st.byes)}` : Math.max(...st.byes)],
     st.byes.some(Boolean) && ['Back-to-back sit-outs', st.maxSitRun > 1 ? 'some' : 'none'],
   ].filter(Boolean);
 
@@ -153,16 +174,19 @@ function renderStandings() {
       if (mine > theirs) row.w++; else if (mine === theirs) row.d++;
     });
   }));
-  if (!entered) { box.innerHTML = '<p class="empty">Enter scores above and the table fills in here. Scores are saved in this browser only.</p>'; return; }
+  if (!entered) { box.innerHTML = '<p class="empty">Enter both scores for a game to see standings.</p>'; return; }
   const per = (x, p) => p ? x / p : 0;
   const byPoints = settings.scoring === 'points';
-  rows.sort((x, y) => (!x.p - !y.p) || (byPoints
+  const total = settings.scoring === 'total';
+  const compare = (x, y) => (!x.p - !y.p) || (total ? y.pf - x.pf || (y.pf - y.pa) - (x.pf - x.pa) : byPoints
     ? per(y.pf, y.p) - per(x.pf, x.p) || per(y.pf - y.pa, y.p) - per(x.pf - x.pa, x.p)
-    : per(y.w + y.d / 2, y.p) - per(x.w + x.d / 2, x.p) || per(y.pf - y.pa, y.p) - per(x.pf - x.pa, x.p) || y.pf - x.pf));
+    : per(y.w + y.d / 2, y.p) - per(x.w + x.d / 2, x.p) || per(y.pf - y.pa, y.p) - per(x.pf - x.pa, x.p) || y.pf - x.pf);
+  rows.sort(compare);
+  rows.forEach((r, i) => { r.rank = !r.p ? '–' : i && !compare(r, rows[i-1]) ? rows[i-1].rank : i + 1; });
   const f1 = x => (Math.round(x * 10) / 10).toString();
-  box.innerHTML = `<p class="note">${entered} of ${schedule.rounds.reduce((s, rd) => s + rd.courts.length, 0)} games scored. Ranked by ${byPoints ? 'points per game, then point difference per game' : 'win %, then point difference per game'} so sit-outs do not count against anyone.</p>
+  box.innerHTML = `<p class="note">${entered} of ${schedule.rounds.reduce((s, rd) => s + rd.courts.length, 0)} games scored. Ranked by ${total ? 'total points, then point difference. More games can increase a player’s total.' : byPoints ? 'points per game, then point difference per game.' : 'win %, then point difference per game, then points for.'}</p>
   <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table class="st"><thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Played</th><th scope="col">Won</th><th scope="col">Points for</th><th scope="col">Against</th><th scope="col">${byPoints ? 'Pts / game' : 'Win %'}</th></tr></thead><tbody>
-  ${rows.map((r, k) => `<tr><td>${k + 1}</td><th scope="row">${esc(r.l)}</th><td>${r.p}</td><td>${r.w}</td><td>${r.pf}</td><td>${r.pa}</td><td>${byPoints ? f1(per(r.pf, r.p)) : Math.round(per(r.w + r.d / 2, r.p) * 100) + '%'}</td></tr>`).join('')}
+  ${rows.map(r => `<tr><td>${r.rank}</td><th scope="row">${esc(r.l)}</th><td>${r.p}</td><td>${r.w}</td><td>${r.pf}</td><td>${r.pa}</td><td>${byPoints ? f1(per(r.pf, r.p)) : Math.round(per(r.w + r.d / 2, r.p) * 100) + '%'}</td></tr>`).join('')}
   </tbody></table></div>`;
 }
 
@@ -174,12 +198,41 @@ function asText() {
     ...(rd.sit.length ? [`  Sitting out: ${rd.sit.map(i => labels[i]).join(', ')}`] : [])].join('\n')).join('\n\n');
 }
 
-function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage full or blocked: app still works, just not saved */ } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { msg.textContent = 'Could not save in this browser. Print your schedule before leaving.'; } }
+
+// Accept only the shape this app saves. Anything else (corrupt, old or hand-edited storage) is dropped,
+// so nothing unexpected reaches render()'s HTML.
+function validState(s) {
+  const id = (v, n) => Number.isInteger(v) && v >= 0 && v < n;
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v);
+  if (!obj(s) || !obj(s.settings) || !FORMATS.includes(s.settings.format) || !obj(s.scores)) return false;
+  const { labels, schedule: sc } = s;
+  if (!Array.isArray(labels) || labels.length < 2 || labels.length > 64 || !labels.every(l => typeof l === 'string')) return false;
+  if (!obj(sc) || (sc.size !== 1 && sc.size !== 2) || !Number.isInteger(sc.courts) || sc.courts < 1) return false;
+  if (!Array.isArray(sc.rounds) || !sc.rounds.length || sc.rounds.length > 60) return false;
+  const n = labels.length, per = sc.size * 2;
+  return sc.rounds.every(rd => obj(rd) && Array.isArray(rd.sit) && rd.sit.every(p => id(p, n)) &&
+      Array.isArray(rd.courts) && rd.courts.length === sc.courts && rd.courts.every(ct => Array.isArray(ct) && ct.length === per && ct.every(p => id(p, n)))) &&
+    Object.values(s.scores).every(v => Array.isArray(v) && v.length === 2 && v.every(x => typeof x === 'string' && /^\d{0,3}$/.test(x)));
+}
+
+function forget() {
+  try { localStorage.removeItem(KEY); }
+  catch { msg.textContent = 'Storage is blocked. Check your browser settings to clear saved data.'; }
+}
+
+function loadSaved() {
+  let s = null;
+  try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { forget(); return null; }
+  if (validState(s)) return s;
+  if (s !== null) forget();
+  return null;
+}
 
 function restore() {
+  const s = loadSaved();
+  if (!s) return;
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
-    if (!s?.schedule?.rounds) return;
     state = s;
     for (const [k, v] of Object.entries(s.settings)) {
       const el = form.elements[k];
@@ -187,17 +240,17 @@ function restore() {
       if (el instanceof RadioNodeList) { for (const r of el) r.checked = r.value === v; } else el.value = v;
     }
     render();
-  } catch { localStorage.removeItem(KEY); }
+  } catch { state = null; out.hidden = true; out.innerHTML = ''; forget(); }
 }
 
 // Prefill from links such as /?players=8&courts=2&rounds=7 (counts only, never names).
 function prefill() {
   const q = new URLSearchParams(location.search);
-  if (![...q.keys()].length) return false;
+  if (!['players', 'courts', 'rounds', 'format'].some(k => q.has(k))) return false; // e.g. ?utm_source=… keeps the saved schedule
   const set = (name, v) => { if (v && /^\d{1,2}$/.test(v)) form.elements[name].value = v; };
   set('count', q.get('players')); set('courts', q.get('courts')); set('rounds', q.get('rounds'));
   const fmt = q.get('format');
-  if (fmt) for (const r of form.elements.format) r.checked = r.value === fmt;
+  if (FORMATS.includes(fmt)) for (const r of form.elements.format) r.checked = r.value === fmt; // unknown value: keep the page default
   return true;
 }
 
@@ -205,6 +258,14 @@ function prefill() {
 function track(name) { try { window.goatcounter?.count?.({ path: `event-${name}`, event: true }); } catch { /* ignore */ } }
 
 form.addEventListener('input', e => { if (e.target.name !== 'rounds') autoRounds(e.target); updateHint(); });
+// "Rank by" only changes the table: apply it to the current schedule without losing entered scores.
+form.elements.scoring.addEventListener('change', e => {
+  if (!state) return;
+  state.settings.scoring = e.target.value;
+  save();
+  renderStandings();
+});
+form.querySelector('button.go').disabled = false;
 form.addEventListener('submit', e => { e.preventDefault(); run(Math.floor(Math.random() * 2 ** 31)); });
 
 // Keep rounds at the "everyone once" value until the user edits it, capped to a typical session.
@@ -236,12 +297,11 @@ out.addEventListener('click', async e => {
   if (!act) return;
   if (act === 'print') { track('print'); window.print(); }
   if (act === 'shuffle') {
-    if (Object.keys(state.scores).length && !confirm('Reshuffling clears the scores you entered. Continue?')) return;
     run(Math.floor(Math.random() * 2 ** 31));
   }
   if (act === 'clear') {
     if (!confirm('Clear this schedule and its scores from this browser?')) return;
-    state = null; localStorage.removeItem(KEY); out.hidden = true; out.innerHTML = '';
+    state = null; forget(); out.hidden = true; out.innerHTML = '';
     form.querySelector('button[type=submit]').focus();
   }
   if (act === 'copy') {

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How FairCourts builds a fair round robin rotation</title>
-<meta name="description" content="The method behind FairCourts schedules: even sit-outs, no back-to-back sit-outs, and a search that minimises repeat partners and repeat opponents. With the numbers it reports.">
+<meta name="description" content="See how FairCourts shares sit-outs and reduces repeat partners and opponents. Learn how to read the fairness numbers on your schedule.">
 <link rel="canonical" href="https://sashakud2222-creator.github.io/how-it-works/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FairCourts">
 <meta property="og:title" content="How FairCourts builds a fair round robin rotation">
-<meta property="og:description" content="The method behind FairCourts schedules: even sit-outs, no back-to-back sit-outs, and a search that minimises repeat partners and repeat opponents. With the numbers it reports.">
+<meta property="og:description" content="See how FairCourts shares sit-outs and reduces repeat partners and opponents. Learn how to read the fairness numbers on your schedule.">
 <meta property="og:url" content="https://sashakud2222-creator.github.io/how-it-works/">
 <meta property="og:image" content="https://sashakud2222-creator.github.io/og.png">
 <meta name="theme-color" content="#123a5c">
@@ -36,9 +36,9 @@
 <main id="main" class="wrap">
 <article class="prose"><h1>How the rotation is built</h1>
 <p>A social round robin has three fairness goals that pull against each other: everyone should sit out about as often, partners should change, and you should not face the same opponents every round. FairCourts handles them in this order.</p>
-<h2>1. Sit-outs first</h2><p>Each round, the players who have sat out the fewest times sit out next. Among them, anyone who sat out the previous round is skipped if possible, then the choice is random. Result: sit-out counts never differ by more than one, and back-to-back sit-outs only happen when there are more people waiting than playing.</p>
-<h2>2. Partners and opponents</h2><p>Every pairing has a cost. Partnering someone again costs ten times more than facing someone again, and each extra repeat costs more than the last one (the cost grows with the square of the count). Starting from a random line-up, the program swaps two players inside a round whenever that lowers the total cost, until no swap helps. It repeats this from many random starts and keeps the best schedule.</p>
-<h2>3. Show the result</h2><p>Every schedule lists its own numbers: repeat partners, the most times two people face each other, games per player and sit-outs. When a perfect schedule exists for your numbers, for example 8 players on 2 courts where everyone partners everyone exactly once in 7 rounds, the search finds it; the <a href="/charts/8-players-2-courts/">8-player chart</a> is one.</p>
+<h2>1. Sit-outs first</h2><p>Each round, the players who have sat out the fewest times sit out next. Among them, anyone who sat out the previous round is skipped if possible, then the choice is random. Sit-out counts differ by at most one within a group. Mixed doubles balances men and women separately, so players in the larger group may sit out more often.</p>
+<h2>2. Partners and opponents</h2><p>Every pairing has a cost. Partnering someone again costs ten times more than facing someone again, and each extra repeat costs more than the last one (the cost grows with the square of the count). Starting from a random line-up, the program swaps two players inside a round whenever that lowers the total cost, until no swap helps or the search reaches its work limit. It keeps the best result it found.</p>
+<h2>3. Show the result</h2><p>Every schedule lists its own numbers: repeat partners, the most times two people face each other, games per player and sit-outs. On the <a href="/charts/8-players-2-courts/">8-player chart</a>, everyone partners everyone exactly once in 7 rounds on 2 courts. Other draws may have repeats.</p>
 <h2>Limits</h2><ul><li>The search is fast and very good, not a proof of the best possible schedule. Opponent balance in particular can sometimes be improved by one.</li><li>Skill levels are not used. For a balanced competitive event, seed players into fixed teams.</li><li>Mexicano (pairing by live standings) is not supported yet.</li></ul>
 <p>The scheduling code runs in your browser and is a single small JavaScript file: <a href="/js/scheduler.js">scheduler.js</a>.</p></article>
 </main>

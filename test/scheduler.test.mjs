@@ -67,3 +67,39 @@ test('usable courts and errors', () => {
   assert.throws(() => generate({ n: 4, courts: 1, rounds: 0 }), /Rounds/);
   assert.throws(() => generate({ n: 5, courts: 1, rounds: 3, format: 'mixed', gender: ['m', 'f', 'f', 'f', 'f'] }), /2 men and 2 women/);
 });
+
+test('0 or missing courts gives a courts message, not a player-count one', () => {
+  assert.throws(() => generate({ n: 8, courts: 0, rounds: 3 }), /Courts must be at least 1/);
+  assert.throws(() => generate({ n: 8, courts: NaN, rounds: 3 }), /Courts must be at least 1/);
+});
+
+test('worst-case input (64 players, 16 courts, 60 rounds) stays fast and valid in every format', () => {
+  const gender = Array.from({ length: 64 }, (_, i) => (i % 2 ? 'f' : 'm'));
+  for (const format of ['rotating', 'mixed', 'singles', 'fixed']) {
+    const t0 = performance.now();
+    const s = generate({ n: 64, courts: 16, rounds: 60, format, gender, seed: 1 });
+    const ms = performance.now() - t0;
+    assert.ok(ms < 1500, `${format} took ${Math.round(ms)} ms`); // was 3-4 s before the work cap
+    assertValid(s, 64);
+  }
+});
+
+test('random inputs: every player exactly once per round, fair byes, mixed teams m+f, deterministic', () => {
+  let x = 7; const rnd = (a, b) => { x = (x * 1103515245 + 12345) % 2147483648; return a + (x % (b - a + 1)); };
+  for (let t = 0; t < 60; t++) {
+    const format = ['rotating', 'mixed', 'singles', 'fixed'][t % 4];
+    const n = rnd(4, 40), courts = rnd(1, 10), rounds = rnd(1, 20), seed = rnd(0, 1e6);
+    const gender = Array.from({ length: n }, () => (rnd(0, 1) ? 'm' : 'f'));
+    if (!usableCourts({ n, courts, format, gender })) continue;
+    const s = generate({ n, courts, rounds, format, gender, seed });
+    assertValid(s, n);
+    const st = stats(s, n);
+    const groups = format === 'mixed' ? ['m', 'f'] : [null];
+    for (const g of groups) {
+      const b = st.byes.filter((_, i) => g === null || gender[i] === g);
+      assert.ok(Math.max(...b) - Math.min(...b) <= 1, `byes ${format} ${n}/${courts}/${rounds}`);
+    }
+    if (format === 'mixed') for (const rd of s.rounds) for (const ct of rd.courts) assert.deepEqual(ct.map(i => gender[i]), ['m', 'f', 'm', 'f']);
+    if (t % 10 === 0) assert.deepEqual(generate({ n, courts, rounds, format, gender, seed }), s);
+  }
+});
