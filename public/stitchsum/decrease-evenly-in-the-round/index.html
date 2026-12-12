@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-base="/stitchsum">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decrease Evenly in the Round – knitting calculator</title>
+<meta name="description" content="Plan a decrease round for a hat, yoke or cuff. Enter your counts for written instructions with k2tog, ssk or p2tog, plus a stitch chart and the arithmetic.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/stitchsum/decrease-evenly-in-the-round/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stitchsum">
+<meta property="og:title" content="Decrease Evenly in the Round – knitting calculator">
+<meta property="og:description" content="Plan a decrease round for a hat, yoke or cuff. Enter your counts for written instructions with k2tog, ssk or p2tog, plus a stitch chart and the arithmetic.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/stitchsum/decrease-evenly-in-the-round/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/stitchsum/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stitchsum knitting and crochet calculators with a chart showing 12 increases over 84 stitches">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="/stitchsum/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/stitchsum/css/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Decrease evenly in the round calculator","url":"https://sashakud2222-creator.github.io/stitchsum/decrease-evenly-in-the-round/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I decrease evenly in the round?","acceptedAnswer":{"@type":"Answer","text":"Take the decreases off the stitch count first: each k2tog uses 2 stitches. 96 stitches with 16 decreases uses 32, leaving 64 plain stitches: 64 ÷ 16 = 4. So: *K4, k2tog; rep from * 15 more times (16 in all). 80 sts."}},{"@type":"Question","name":"Where does the uneven part go in the round?","acceptedAnswer":{"@type":"Answer","text":"Spread through the round, never all at the end. 110 stitches with 12 decreases leaves 86 plain stitches, so ten gaps of 7 and two of 8. The calculator spaces the longer gaps out or groups them into one block, whichever is easier to read."}},{"@type":"Question","name":"Is this the same as hat crown decreases?","acceptedAnswer":{"@type":"Answer","text":"No. Decreasing evenly is one round. A crown decreases on many rounds, for example 8 stitches every other round. For that, use shaping over rows with 8 stitches per round."}},{"@type":"Question","name":"Should I use k2tog or ssk?","acceptedAnswer":{"@type":"Answer","text":"Either: both use two stitches, so the counts are the same. k2tog leans right and ssk leans left. Over one round of spread decreases the lean hardly shows; pick the one you like knitting."}}]}]</script>
+<script type="module" src="/stitchsum/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" translate="no" href="/stitchsum/" aria-label="Stitchsum home"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path d="M1 1h24v24H1zM9 1v24M17 1v24M1 9h24M1 17h24" fill="none" stroke="#26211d" stroke-width="1.2"/><rect x="9" y="9" width="8" height="8" fill="currentColor"/><path d="M10.5 15.5 15.5 10.5" stroke="#fff" stroke-width="1.5"/></svg>Stitchsum</a>
+  <nav aria-label="Calculators"><ul>
+    <li><a href="/stitchsum/">Knitting</a></li>
+    <li><a href="/stitchsum/shaping-over-rows/">Shaping</a></li>
+    <li><a href="/stitchsum/gauge-converter/">Gauge</a></li>
+    <li><a href="/stitchsum/crochet-increase-evenly/">Crochet</a></li>
+    <li><a href="/stitchsum/crochet-circle/">Circles</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="lead"><h1>Decrease evenly in the round</h1>
+<p>In the round there are no edges to protect, so every gap between decreases is a full gap. Enter your numbers for the written round.</p></div>
+<div class="tool-wrap"><form autocomplete="off" id="tool" class="tool" data-tool="evenly" data-craft="knit" novalidate>
+<fieldset class="segs"><legend>Working</legend><label class="seg"><input type="radio" name="flat" value="flat"><span>Flat, in rows</span></label><label class="seg"><input type="radio" name="flat" value="round" checked><span>In the round</span></label></fieldset>
+<fieldset class="segs"><legend>Change</legend><label class="seg"><input type="radio" name="dir" value="inc"><span>Increase</span></label><label class="seg"><input type="radio" name="dir" value="dec" checked><span>Decrease</span></label></fieldset>
+<div class="fields">
+<div class="field"><label for="sts">Stitches now</label><input id="sts" name="sts" type="number" inputmode="numeric" min="1" max="5000" value="96"></div>
+<div class="field"><label for="by">Change by</label><input id="by" name="by" type="number" inputmode="numeric" min="0" max="5000" value="16"></div>
+<div class="field wide"><label for="target">Stitches wanted</label><input id="target" name="target" type="number" inputmode="numeric" min="1" max="10000" value="80" aria-describedby="target-h"><small id="target-h">Or enter your final count to set the change</small></div>
+<div class="field wide only-inc"><label for="incm">Increase with</label><select id="incm" name="incm"><option value="M1" selected>M1 (make one)</option><option value="kfb">kfb (knit front and back)</option><option value="yo">yo (yarn over)</option></select></div><div class="field wide only-dec"><label for="decm">Decrease with</label><select id="decm" name="decm"><option value="k2tog" selected>k2tog</option><option value="ssk">ssk</option><option value="p2tog">p2tog</option></select></div>
+</div>
+<div class="buttons"><button type="submit" class="go" disabled>Write the instructions</button><button type="reset" class="quiet">Reset</button></div>
+<noscript><p class="error">The calculator needs JavaScript. The worked examples below show the method by hand.</p></noscript>
+</form><section id="out" class="sheet" aria-labelledby="out-h"><h2 id="out-h" tabindex="-1">Your instructions</h2><p class="empty">Enter your numbers to write the pattern.</p></section></div>
+<div class="more"><section class="prose"><h2>Worked example: a hat brim to body</h2>
+<p>96 stitches of rib, 16 decreases to 80 for the body. Each k2tog uses 2 stitches: 16 × 2 = 32. 96 − 32 = 64 plain stitches, 64 ÷ 16 = 4.</p><p class="example"><b>Round:</b> *K4, k2tog; rep from * 15 more times (16 in all). 80 sts.</p>
+<p>110 stitches, decrease 12. 110 − 24 = 86 plain stitches, 86 ÷ 12 = 7.17: ten gaps of 7 and two of 8.</p><p class="example"><b>Round:</b> *[K7, k2tog] 5 times, k8, k2tog; rep from * 1 more times (2 in all). 98 sts.</p>
+<p>Working flat instead? The <a href="/stitchsum/">increase or decrease evenly</a> calculator does rows, with half a gap at each edge.</p>
+<h2>Questions knitters ask</h2><h3>How do I decrease evenly in the round?</h3><p>Take the decreases off the stitch count first: each k2tog uses 2 stitches. 96 stitches with 16 decreases uses 32, leaving 64 plain stitches: 64 ÷ 16 = 4. So: *K4, k2tog; rep from * 15 more times (16 in all). 80 sts.</p><h3>Where does the uneven part go in the round?</h3><p>Spread through the round, never all at the end. 110 stitches with 12 decreases leaves 86 plain stitches, so ten gaps of 7 and two of 8. The calculator spaces the longer gaps out or groups them into one block, whichever is easier to read.</p><h3>Is this the same as hat crown decreases?</h3><p>No. Decreasing evenly is one round. A crown decreases on many rounds, for example 8 stitches every other round. For that, use shaping over rows with 8 stitches per round.</p><h3>Should I use k2tog or ssk?</h3><p>Either: both use two stitches, so the counts are the same. k2tog leans right and ssk leans left. Over one round of spread decreases the lean hardly shows; pick the one you like knitting.</p></section><aside class="no-print"><ul class="tools-list"><li><h2>Other calculators</h2></li><li><a href="/stitchsum/"><strong>Increase or decrease evenly</strong><span>Spread increases or decreases across one row or round, written out stitch by stitch.</span></a></li><li><a href="/stitchsum/shaping-over-rows/"><strong>Shaping over rows</strong><span>Sleeves, waists and crowns: "every 6th row 4 times, then every 8th row 3 times".</span></a></li><li><a href="/stitchsum/gauge-converter/"><strong>Gauge converter</strong><span>Your gauge versus the pattern: convert stitch and row counts, widths, inches and cm.</span></a></li><li><a href="/stitchsum/crochet-increase-evenly/"><strong>Crochet increase or decrease evenly</strong><span>The same even spacing for sc, hdc and dc rows and rounds.</span></a></li><li><a href="/stitchsum/crochet-circle/"><strong>Crochet circle and amigurumi ball</strong><span>Flat circles and balls written round by round, with staggered increases.</span></a></li></ul></aside></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Stitchsum is a set of free knitting and crochet calculators. Every result is worked out in your browser and shows its arithmetic, so you can check it before you pick up the needles.</p>
+  <p><a href="/stitchsum/">Increase or decrease evenly</a> · <a href="/stitchsum/decrease-evenly-in-the-round/">Decrease evenly in the round</a> · <a href="/stitchsum/shaping-over-rows/">Shaping over rows</a> · <a href="/stitchsum/gauge-converter/">Gauge converter</a> · <a href="/stitchsum/crochet-increase-evenly/">Crochet increase or decrease evenly</a> · <a href="/stitchsum/crochet-circle/">Crochet circle and amigurumi ball</a> · <a href="/stitchsum/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>

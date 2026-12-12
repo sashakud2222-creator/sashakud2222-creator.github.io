@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-base="/stitchsum">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crochet Increase &amp; Decrease Evenly Calculator</title>
+<meta name="description" content="Spread crochet increases or decreases evenly in a row or round. Get a written repeat and chart for single, half double or double crochet using US terms.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/stitchsum/crochet-increase-evenly/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stitchsum">
+<meta property="og:title" content="Crochet Increase &amp; Decrease Evenly Calculator">
+<meta property="og:description" content="Spread crochet increases or decreases evenly in a row or round. Get a written repeat and chart for single, half double or double crochet using US terms.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/stitchsum/crochet-increase-evenly/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/stitchsum/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stitchsum knitting and crochet calculators with a chart showing 12 increases over 84 stitches">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="/stitchsum/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/stitchsum/css/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Crochet increase and decrease evenly calculator","url":"https://sashakud2222-creator.github.io/stitchsum/crochet-increase-evenly/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I increase evenly in crochet?","acceptedAnswer":{"@type":"Answer","text":"Each increase is 2 stitches in one stitch, so it uses 1 stitch of the last row. 30 sc with 6 increases: 30 − 6 = 24 plain, 24 ÷ 6 = 4. *Sc in next 4 sts, 2 sc in next st; rep from * 5 more times (6 in all). 36 sts."}},{"@type":"Question","name":"How is a crochet decrease counted?","acceptedAnswer":{"@type":"Answer","text":"sc2tog (or hdc2tog, dc2tog) is worked over 2 stitches and leaves 1, so each decrease uses 2 stitches, exactly like k2tog in knitting."}},{"@type":"Question","name":"Does the turning chain count?","acceptedAnswer":{"@type":"Answer","text":"The calculator counts only real stitches. If your pattern counts the turning chain (often ch 3 for dc) as the first stitch, leave it out of \"Stitches now\" and work it as usual."}}]}]</script>
+<script type="module" src="/stitchsum/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" translate="no" href="/stitchsum/" aria-label="Stitchsum home"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path d="M1 1h24v24H1zM9 1v24M17 1v24M1 9h24M1 17h24" fill="none" stroke="#26211d" stroke-width="1.2"/><rect x="9" y="9" width="8" height="8" fill="currentColor"/><path d="M10.5 15.5 15.5 10.5" stroke="#fff" stroke-width="1.5"/></svg>Stitchsum</a>
+  <nav aria-label="Calculators"><ul>
+    <li><a href="/stitchsum/">Knitting</a></li>
+    <li><a href="/stitchsum/shaping-over-rows/">Shaping</a></li>
+    <li><a href="/stitchsum/gauge-converter/">Gauge</a></li>
+    <li><a href="/stitchsum/crochet-increase-evenly/" aria-current="page">Crochet</a></li>
+    <li><a href="/stitchsum/crochet-circle/">Circles</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="lead"><h1>Crochet: increase or decrease evenly</h1>
+<p>Spread increases (2 stitches in one) or decreases (2 together) across a row or round of sc, hdc or dc. All terms are US crochet terms.</p></div>
+<div class="tool-wrap"><form autocomplete="off" id="tool" class="tool" data-tool="evenly" data-craft="crochet" novalidate>
+<fieldset class="segs"><legend>Working</legend><label class="seg"><input type="radio" name="flat" value="flat"><span>Flat, in rows</span></label><label class="seg"><input type="radio" name="flat" value="round" checked><span>In the round</span></label></fieldset>
+<fieldset class="segs"><legend>Change</legend><label class="seg"><input type="radio" name="dir" value="inc" checked><span>Increase</span></label><label class="seg"><input type="radio" name="dir" value="dec"><span>Decrease</span></label></fieldset>
+<div class="fields">
+<div class="field"><label for="sts">Stitches now</label><input id="sts" name="sts" type="number" inputmode="numeric" min="1" max="5000" value="30"></div>
+<div class="field"><label for="by">Change by</label><input id="by" name="by" type="number" inputmode="numeric" min="0" max="5000" value="6"></div>
+<div class="field wide"><label for="target">Stitches wanted</label><input id="target" name="target" type="number" inputmode="numeric" min="1" max="10000" value="36" aria-describedby="target-h"><small id="target-h">Or enter your final count to set the change</small></div>
+<div class="field wide"><label for="st">Stitch</label><select id="st" name="st"><option value="sc" selected>sc (single crochet)</option><option value="hdc">hdc (half double)</option><option value="dc">dc (double crochet)</option></select></div>
+</div>
+<div class="buttons"><button type="submit" class="go" disabled>Write the instructions</button><button type="reset" class="quiet">Reset</button></div>
+<noscript><p class="error">The calculator needs JavaScript. The worked examples below show the method by hand.</p></noscript>
+</form><section id="out" class="sheet" aria-labelledby="out-h"><h2 id="out-h" tabindex="-1">Your instructions</h2><p class="empty">Enter your numbers to write the pattern.</p></section></div>
+<div class="more"><section class="prose"><h2>Worked examples</h2>
+<p>30 sc in the round, increase 6:</p><p class="example">*Sc in next 4 sts, 2 sc in next st; rep from * 5 more times (6 in all). 36 sts.</p>
+<p>52 hdc in rows, decrease 8: the decreases use 16, leaving 36 to spread, with half a gap at each edge.</p><p class="example">Hdc in next 2 sts, hdc2tog, [hdc in next 5 sts, hdc2tog] 3 times, [hdc in next 4 sts, hdc2tog] 4 times, hdc in next 3 sts. 44 sts.</p>
+<p>Making a flat circle or a ball rather than one row? Use the <a href="/stitchsum/crochet-circle/">crochet circle and amigurumi ball</a> calculator.</p>
+<h2>Questions crocheters ask</h2><h3>How do I increase evenly in crochet?</h3><p>Each increase is 2 stitches in one stitch, so it uses 1 stitch of the last row. 30 sc with 6 increases: 30 − 6 = 24 plain, 24 ÷ 6 = 4. *Sc in next 4 sts, 2 sc in next st; rep from * 5 more times (6 in all). 36 sts.</p><h3>How is a crochet decrease counted?</h3><p>sc2tog (or hdc2tog, dc2tog) is worked over 2 stitches and leaves 1, so each decrease uses 2 stitches, exactly like k2tog in knitting.</p><h3>Does the turning chain count?</h3><p>The calculator counts only real stitches. If your pattern counts the turning chain (often ch 3 for dc) as the first stitch, leave it out of &quot;Stitches now&quot; and work it as usual.</p></section><aside class="no-print"><ul class="tools-list"><li><h2>Other calculators</h2></li><li><a href="/stitchsum/"><strong>Increase or decrease evenly</strong><span>Spread increases or decreases across one row or round, written out stitch by stitch.</span></a></li><li><a href="/stitchsum/decrease-evenly-in-the-round/"><strong>Decrease evenly in the round</strong><span>Plan a decrease round for a hat, yoke or cuff.</span></a></li><li><a href="/stitchsum/shaping-over-rows/"><strong>Shaping over rows</strong><span>Sleeves, waists and crowns: "every 6th row 4 times, then every 8th row 3 times".</span></a></li><li><a href="/stitchsum/gauge-converter/"><strong>Gauge converter</strong><span>Your gauge versus the pattern: convert stitch and row counts, widths, inches and cm.</span></a></li><li><a href="/stitchsum/crochet-circle/"><strong>Crochet circle and amigurumi ball</strong><span>Flat circles and balls written round by round, with staggered increases.</span></a></li></ul></aside></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Stitchsum is a set of free knitting and crochet calculators. Every result is worked out in your browser and shows its arithmetic, so you can check it before you pick up the needles.</p>
+  <p><a href="/stitchsum/">Increase or decrease evenly</a> · <a href="/stitchsum/decrease-evenly-in-the-round/">Decrease evenly in the round</a> · <a href="/stitchsum/shaping-over-rows/">Shaping over rows</a> · <a href="/stitchsum/gauge-converter/">Gauge converter</a> · <a href="/stitchsum/crochet-increase-evenly/">Crochet increase or decrease evenly</a> · <a href="/stitchsum/crochet-circle/">Crochet circle and amigurumi ball</a> · <a href="/stitchsum/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>

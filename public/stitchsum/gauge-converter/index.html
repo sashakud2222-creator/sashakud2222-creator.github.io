@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-base="/stitchsum">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knitting Gauge Converter – resize pattern stitch counts</title>
+<meta name="description" content="Convert stitch and row counts for your swatch. Compare inches and cm, check what happens if you keep the original counts and round to your stitch repeat.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/stitchsum/gauge-converter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stitchsum">
+<meta property="og:title" content="Knitting Gauge Converter – resize pattern stitch counts">
+<meta property="og:description" content="Convert stitch and row counts for your swatch. Compare inches and cm, check what happens if you keep the original counts and round to your stitch repeat.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/stitchsum/gauge-converter/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/stitchsum/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stitchsum knitting and crochet calculators with a chart showing 12 increases over 84 stitches">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="/stitchsum/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/stitchsum/css/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Knitting gauge converter","url":"https://sashakud2222-creator.github.io/stitchsum/gauge-converter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert a pattern to my gauge?","acceptedAnswer":{"@type":"Answer","text":"Multiply each stitch count by your stitches ÷ the pattern's stitches (same width for both). Pattern 22 sts per 10 cm, yours 20: 110 × 20 ÷ 22 = 100 sts, the same 50 cm width."}},{"@type":"Question","name":"Should I convert row counts too?","acceptedAnswer":{"@type":"Answer","text":"Only where the pattern counts rows (shaping, cables, lace repeats). Where it says \"work until the piece measures\", just measure. Row gauge changes when you block, so measure a washed swatch."}},{"@type":"Question","name":"What about stitch pattern repeats?","acceptedAnswer":{"@type":"Answer","text":"Set \"round to a multiple of\". 2×2 rib needs a multiple of 4; a lace repeat of 10 plus 1 edge stitch needs multiple 10, plus 1. The calculator picks the nearest count that fits."}},{"@type":"Question","name":"Is 4 inches the same as 10 cm?","acceptedAnswer":{"@type":"Answer","text":"Almost: 4 in is 10.16 cm. The difference is under 2%, which is why patterns use them as equivalents, but the calculator uses the exact figure so mixed units give the right answer."}},{"@type":"Question","name":"What happens if I knit the pattern as written at my gauge?","acceptedAnswer":{"@type":"Answer","text":"The table shows it: each count then makes a different width. 110 stitches at 20 per 10 cm is 55 cm instead of 50 cm."}}]}]</script>
+<script type="module" src="/stitchsum/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" translate="no" href="/stitchsum/" aria-label="Stitchsum home"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path d="M1 1h24v24H1zM9 1v24M17 1v24M1 9h24M1 17h24" fill="none" stroke="#26211d" stroke-width="1.2"/><rect x="9" y="9" width="8" height="8" fill="currentColor"/><path d="M10.5 15.5 15.5 10.5" stroke="#fff" stroke-width="1.5"/></svg>Stitchsum</a>
+  <nav aria-label="Calculators"><ul>
+    <li><a href="/stitchsum/">Knitting</a></li>
+    <li><a href="/stitchsum/shaping-over-rows/">Shaping</a></li>
+    <li><a href="/stitchsum/gauge-converter/" aria-current="page">Gauge</a></li>
+    <li><a href="/stitchsum/crochet-increase-evenly/">Crochet</a></li>
+    <li><a href="/stitchsum/crochet-circle/">Circles</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="lead"><h1>Gauge converter</h1>
+<p>Your swatch doesn't match the pattern? Convert the pattern's stitch and row counts to your gauge, or work out how many stitches a width needs.</p></div>
+<div class="tool-wrap"><form autocomplete="off" id="tool" class="tool" data-tool="gauge" novalidate>
+<fieldset><legend>Pattern gauge</legend><div class="fields four">
+<div class="field"><label for="psts">Stitches</label><input id="psts" name="psts" type="number" inputmode="decimal" min="1" max="999" step="any" value="22"></div><div class="field"><label for="prows">Rows</label><input id="prows" name="prows" type="number" inputmode="decimal" min="1" max="999" step="any" value="30"></div><div class="field"><label for="pover">Over</label><input id="pover" name="pover" type="number" inputmode="decimal" min="1" max="100" step="any" value="10"></div><div class="field"><label for="punit">Unit</label><select id="punit" name="punit"><option value="cm" selected>cm</option><option value="in">in</option></select></div>
+</div></fieldset>
+<fieldset><legend>Your gauge</legend><div class="fields four">
+<div class="field"><label for="ysts">Stitches</label><input id="ysts" name="ysts" type="number" inputmode="decimal" min="1" max="999" step="any" value="20"></div><div class="field"><label for="yrows">Rows</label><input id="yrows" name="yrows" type="number" inputmode="decimal" min="1" max="999" step="any" value="28"></div><div class="field"><label for="yover">Over</label><input id="yover" name="yover" type="number" inputmode="decimal" min="1" max="100" step="any" value="10"></div><div class="field"><label for="yunit">Unit</label><select id="yunit" name="yunit"><option value="cm" selected>cm</option><option value="in">in</option></select></div>
+</div></fieldset>
+<div class="fields">
+<div class="field wide"><label for="slist">Stitch counts from the pattern</label><input id="slist" name="slist" maxlength="1000" autocomplete="off" value="110, 54, 88" aria-describedby="slist-h"><small id="slist-h">Up to 40 counts per list, separated by commas or spaces</small></div>
+<div class="field wide"><label for="rlist">Row counts from the pattern</label><input id="rlist" name="rlist" maxlength="1000" aria-describedby="slist-h" autocomplete="off" value="40"></div>
+</div>
+<fieldset><legend>Fit stitch counts to a repeat</legend><div class="fields two">
+<div class="field"><label for="mult">Multiple of</label><input id="mult" name="mult" type="number" inputmode="numeric" min="1" max="100" value="1"></div><div class="field"><label for="plus">Plus</label><input id="plus" name="plus" type="number" inputmode="numeric" min="0" max="100" value="0"></div>
+</div></fieldset>
+<fieldset><legend>Measurement to stitches</legend><div class="fields two">
+<div class="field"><label for="mval">Width or length</label><input id="mval" name="mval" type="number" inputmode="decimal" min="0.1" max="1000" step="any" value="50"></div><div class="field"><label for="munit">Unit</label><select id="munit" name="munit"><option value="cm" selected>cm</option><option value="in">in</option></select></div>
+</div></fieldset>
+<div class="buttons"><button type="submit" class="go" disabled>Convert</button><button type="reset" class="quiet">Reset</button></div>
+<noscript><p class="error">The calculator needs JavaScript. The worked examples below show the method by hand.</p></noscript>
+</form><section id="out" class="sheet" aria-labelledby="out-h"><h2 id="out-h" tabindex="-1">Your instructions</h2><p class="empty">Enter your numbers to write the pattern.</p></section></div>
+<div class="more"><section class="prose"><h2>The gauge sum</h2>
+<p>Gauge is stitches per width. Bring both gauges to the same width, then scale:</p>
+<p class="example">your count = pattern count × your stitches ÷ pattern stitches</p>
+<p>Pattern 22 sts per 10 cm, yours 20 sts per 10 cm. The back is cast on with 110 sts: 110 ÷ 22 × 10 = 50 cm wide. At your gauge 50 cm takes 110 × 20 ÷ 22 = 100 sts. Do the same for rows with the row gauges.</p>
+<p>Converting changes every count in the pattern, including shaping. After converting, re-space the shaping with <a href="/stitchsum/shaping-over-rows/">shaping over rows</a> and one-row changes with <a href="/stitchsum/">increase or decrease evenly</a>.</p>
+<h2>Questions knitters ask</h2><h3>How do I convert a pattern to my gauge?</h3><p>Multiply each stitch count by your stitches ÷ the pattern's stitches (same width for both). Pattern 22 sts per 10 cm, yours 20: 110 × 20 ÷ 22 = 100 sts, the same 50 cm width.</p><h3>Should I convert row counts too?</h3><p>Only where the pattern counts rows (shaping, cables, lace repeats). Where it says &quot;work until the piece measures&quot;, just measure. Row gauge changes when you block, so measure a washed swatch.</p><h3>What about stitch pattern repeats?</h3><p>Set &quot;round to a multiple of&quot;. 2×2 rib needs a multiple of 4; a lace repeat of 10 plus 1 edge stitch needs multiple 10, plus 1. The calculator picks the nearest count that fits.</p><h3>Is 4 inches the same as 10 cm?</h3><p>Almost: 4 in is 10.16 cm. The difference is under 2%, which is why patterns use them as equivalents, but the calculator uses the exact figure so mixed units give the right answer.</p><h3>What happens if I knit the pattern as written at my gauge?</h3><p>The table shows it: each count then makes a different width. 110 stitches at 20 per 10 cm is 55 cm instead of 50 cm.</p></section><aside class="no-print"><ul class="tools-list"><li><h2>Other calculators</h2></li><li><a href="/stitchsum/"><strong>Increase or decrease evenly</strong><span>Spread increases or decreases across one row or round, written out stitch by stitch.</span></a></li><li><a href="/stitchsum/decrease-evenly-in-the-round/"><strong>Decrease evenly in the round</strong><span>Plan a decrease round for a hat, yoke or cuff.</span></a></li><li><a href="/stitchsum/shaping-over-rows/"><strong>Shaping over rows</strong><span>Sleeves, waists and crowns: "every 6th row 4 times, then every 8th row 3 times".</span></a></li><li><a href="/stitchsum/crochet-increase-evenly/"><strong>Crochet increase or decrease evenly</strong><span>The same even spacing for sc, hdc and dc rows and rounds.</span></a></li><li><a href="/stitchsum/crochet-circle/"><strong>Crochet circle and amigurumi ball</strong><span>Flat circles and balls written round by round, with staggered increases.</span></a></li></ul></aside></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Stitchsum is a set of free knitting and crochet calculators. Every result is worked out in your browser and shows its arithmetic, so you can check it before you pick up the needles.</p>
+  <p><a href="/stitchsum/">Increase or decrease evenly</a> · <a href="/stitchsum/decrease-evenly-in-the-round/">Decrease evenly in the round</a> · <a href="/stitchsum/shaping-over-rows/">Shaping over rows</a> · <a href="/stitchsum/gauge-converter/">Gauge converter</a> · <a href="/stitchsum/crochet-increase-evenly/">Crochet increase or decrease evenly</a> · <a href="/stitchsum/crochet-circle/">Crochet circle and amigurumi ball</a> · <a href="/stitchsum/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>

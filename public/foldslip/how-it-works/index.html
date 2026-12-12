@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-base="/foldslip">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Foldslip private links and the name draw work</title>
+<meta name="description" content="How Foldslip checks exclusions, what each private link contains, who can read the draw and how to print and fold paper slips.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/foldslip/how-it-works/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Foldslip">
+<meta property="og:title" content="How Foldslip private links and the name draw work">
+<meta property="og:description" content="How Foldslip checks exclusions, what each private link contains, who can read the draw and how to print and fold paper slips.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/foldslip/how-it-works/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/foldslip/og.png">
+<meta name="theme-color" content="#1e4636">
+<link rel="icon" href="/foldslip/favicon.svg" type="image/svg+xml">
+
+
+<link rel="stylesheet" href="/foldslip/css/site.css">
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/foldslip/"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><path d="M5 9h22v17H5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 9l11 8 11-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 3v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Foldslip</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/foldslip/">Secret Santa</a></li>
+    <li><a href="/foldslip/gift-exchange/">Gift exchange</a></li>
+    <li><a href="/foldslip/how-it-works/" aria-current="page">How it works</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+<article class="prose"><h1>How the draw and the private links work</h1>
+<p>Foldslip has no server-side part at all. The page you load is a few static files. Everything else happens in your browser: the draw, locking each result, and opening a slip.</p>
+
+<h2>The draw</h2>
+<p>A valid draw is one where nobody draws themselves, every household and one-way rule holds, and, if you ticked them, there are no swapped pairs or there is a single loop. Foldslip shuffles everyone with your browser's cryptographic random number generator and checks the rules. If any rule breaks, it throws that shuffle away and shuffles again. Because every shuffle is equally likely, every valid draw is equally likely too. This is called rejection sampling.</p>
+<p>With very tight rules, valid shuffles can be too rare to find this way. The draw then searches directly for one arrangement that fits, and mixes it with thousands of random swaps, keeping each swap only if the rules still hold. The result follows every rule, but the possible arrangements may have different odds. The organiser page tells you when this happened.</p>
+<h3>When a draw is impossible</h3>
+<p>Before drawing, Foldslip checks whether any arrangement can exist. If three people are only allowed to draw two names between them, it tells you who those people are, so you know which rule to drop. This uses a standard matching check (Hall's theorem). If the people can be matched but "no swapped pairs" or "one big loop" can't be met as well, it says that instead. A very complex search can also reach its time limit. In that case, simplify a rule and try again.</p>
+
+<h2>The private links</h2>
+<p>Each person's link looks like this:</p>
+<p class="mono-line"><span>sashakud2222-creator.github.io/foldslip/reveal/#AXdA9k…</span></p>
+<p>The part after <code>#</code> is called the fragment. When your browser requests the slip page it leaves the fragment out of the web request. Your messaging app and browser history may still hold the complete link.</p>
+<p>The fragment holds one person's slip (their name, who they buy for, that person's wish, and the event details), encrypted with AES-GCM using a random 128-bit key made just for that person. The key is in the same fragment, so the link works on any phone or computer without anything stored anywhere else. What the encryption gives you:</p>
+<ul><li>The name can't be read off the link. A link preview, someone glancing at the message, or a URL in a browser history shows only random-looking characters.</li>
+<li>A damaged or cut-off link is detected and shows a clear error rather than a wrong name.</li>
+<li>The organiser page never has to show the pairings.</li></ul>
+<p>Anyone with the whole link can open that slip. A draw code helps people compare versions. It cannot verify the sender. Accept links only from your organiser.</p>
+
+<h2>Who can see what</h2>
+<table class="st who">
+<thead><tr><th scope="col">Who</th><th scope="col">Can see</th><th scope="col">Can't see</th></tr></thead>
+<tbody>
+<tr><th scope="row">A participant</th><td data-label="Can see">Their own slip: who they buy for, that person's wish, event details</td><td data-label="Can't see">Anyone else's result, unless they get another person's link</td></tr>
+<tr><th scope="row">The organiser</th><td data-label="Can see">Names, wishes, rules and every link. The full list and print preview can show all pairings.</td><td data-label="Can't see">Whether anyone has read their message or opened a slip</td></tr>
+<tr><th scope="row">Someone a link is forwarded to</th><td data-label="Can see">That one slip</td><td data-label="Can't see">Any other slip</td></tr>
+<tr><th scope="row">The web host</th><td data-label="Can see">That a page was loaded, as with any website</td><td data-label="Can't see">The fragment, so no names, wishes or pairings</td></tr>
+<tr><th scope="row">The chat app you send links through</th><td data-label="Can see">The link text; an app could in theory open it</td><td data-label="Can't see">Nothing readable in the link text itself</td></tr>
+</tbody></table>
+<p>Other limits worth knowing: a link can't be cancelled once sent; if you redraw, old links keep their old result. The draw code on every slip lets people check they have the newest one. If you save a draw on this device, anyone using this browser profile can see it.</p>
+
+<h2>Printed slips</h2>
+<p>For a group in one room, print the slips. Each has a name tab, the result and a folding cover. The shared note goes in the online links only. Tell the group any instructions separately.</p>
+<ol class="steps"><li>Cut along the solid lines.</li><li>Fold the patterned cover up over the result, printed sides together. Only the name tab stays visible.</li><li>Hand each person the slip with their name on the tab.</li></ol>
+<p>The print preview does show the names, so look away while printing, or ask someone who isn't taking part to print them.</p>
+
+<h2>The code</h2>
+<p>Three small files do the work, and you can read them: <a href="/foldslip/js/draw.js">draw.js</a> (the draw), <a href="/foldslip/js/seal.js">seal.js</a> (locking and opening a slip) and <a href="/foldslip/js/reveal.js">reveal.js</a> (the slip page).</p>
+</article>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Foldslip draws names for Secret Santa and other gift exchanges and gives each person a private link. No email addresses, no accounts, no server that knows who drew whom.</p>
+  <p><a href="/foldslip/how-it-works/">How the draw and the links work</a> · <a href="/foldslip/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>

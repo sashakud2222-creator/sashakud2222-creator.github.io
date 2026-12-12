@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-base="/stickplan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:">
+<title>Saw Kerf Explained, and How StickPlan Plans Your Cuts</title>
+<meta name="description" content="See how to account for blade kerf and end trim with a worked 8 ft board example. Learn when StickPlan can prove a cut plan is optimal.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/stickplan/how-it-works/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StickPlan">
+<meta property="og:title" content="Saw Kerf Explained, and How StickPlan Plans Your Cuts">
+<meta property="og:description" content="See how to account for blade kerf and end trim with a worked 8 ft board example. Learn when StickPlan can prove a cut plan is optimal.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/stickplan/how-it-works/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/stickplan/og.png">
+<meta name="theme-color" content="#f4efe4">
+<link rel="icon" href="/stickplan/favicon.svg" type="image/svg+xml">
+
+
+<link rel="stylesheet" href="/stickplan/css/site.css">
+
+
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/stickplan/" aria-label="StickPlan home" translate="no"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><rect x="1.5" y="10" width="29" height="12" rx="1.5" fill="#e2c48e" stroke="currentColor" stroke-width="2"/><path d="M12 7v18M21 7v18" stroke="currentColor" stroke-width="2.5"/></svg>StickPlan</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/stickplan/">Lumber</a></li>
+    <li><a href="/stickplan/metal-pipe-cut-list/">Pipe & steel</a></li>
+    <li><a href="/stickplan/how-it-works/" aria-current="page">Kerf & method</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<article class="prose"><h1>Saw kerf, and how the plan is made</h1>
+<p>A cut list optimizer is only as right as its arithmetic. This page shows exactly what StickPlan counts, so you can check any plan by hand.</p>
+<h2>What kerf is</h2>
+<p>The kerf is the width of the slot left by a cut. To calculate it, subtract the lengths of both remaining pieces from the original length. For example, if a 1,000 mm bar yields two pieces measuring 400 mm and 597 mm, the difference is 3 mm.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Kerf examples"><table class="st"><thead><tr><th scope="col">Example kerf</th><th scope="col">Loss over 4 cuts</th><th scope="col">Loss over 10 cuts</th></tr></thead><tbody>
+<tr><th scope="row">1/8 in</th><td>1/2 in</td><td>1 1/4 in</td></tr>
+<tr><th scope="row">3/32 in</th><td>3/8 in</td><td>15/16 in</td></tr>
+<tr><th scope="row">1.5 mm</th><td>6 mm</td><td>15 mm</td></tr>
+<tr><th scope="row">3 mm</th><td>12 mm</td><td>30 mm</td></tr>
+</tbody></table></div>
+<h2>How kerf adds up</h2>
+<p>Parts are laid end to end along a stock piece. Between two parts there is always one cut. After the last part there is a cut only if material is left over:</p>
+<ul><li><strong>Used length</strong> = sum of parts + kerf × (number of parts − 1)</li>
+<li>The parts fit if the used length is no more than the usable length (stock length minus the trim at both ends).</li>
+<li>If anything is left, one more cut separates it. The offcut is what remains after that kerf. If less than one kerf is left, the blade simply eats it and the offcut is zero.</li></ul>
+<div class="worked"><h3>Worked example</h3>
+<p>Four parts of 23 5/8 in from an 8 ft (96 in) board with a 1/8 in blade.</p>
+<p>Parts: 4 × 23 5/8 = 94 1/2 in. Cuts between them: 3 × 1/8 = 3/8 in. Used: 94 7/8 in, which fits in 96.<br>
+Left: 96 − 94 7/8 = 1 1/8 in. One more cut (1/8) frees it, so the offcut is 1 in.</p>
+<p>Make the parts 23 7/8 in and the used length is 95 1/2 + 3/8 = 95 7/8 in: still fits, with 1/8 in left that the last cut turns to dust. At 24 in the used length is 96 3/8 in and the fourth part no longer fits.</p></div>
+<h2>End trim</h2>
+<p>Trim removes the same length from both ends of every stock piece before parts are laid out, for checked, split or unsquare ends. The trim cut is made in the waste, so its kerf comes out of the trim. Trim is counted as waste, never as a reusable offcut.</p>
+<h2>Finding the plan</h2>
+<p>This is the one-dimensional cutting stock problem. StickPlan solves it in three steps, all in your browser:</p>
+<ol><li><strong>Fill one piece at a time.</strong> For each stock length it searches for the combination of remaining parts that fills the piece best, always including the longest part left, and opens the piece with the lowest cost per length used (with no prices, cost is the stock length).</li>
+<li><strong>Improve.</strong> It repeatedly takes out the emptiest piece and a few random others, fits their parts into the gaps of the rest, and repacks what is left. A change is kept when the plan gets cheaper or the pieces get fuller. Each piece is then moved to the cheapest stock length that still holds it.</li>
+<li><strong>Prove, when it can.</strong> For jobs up to 60 parts and six stock rows it can run a branch-and-bound search with a time limit. If the search finishes, no better plan exists.</li></ol>
+<h2>The lower bound</h2>
+<p>With one stock length, no plan can use fewer pieces than the largest of these:</p>
+<ul><li>total of (each part + one kerf), divided by (usable length + one kerf), rounded up;</li>
+<li>the number of parts longer than half a piece, since no two of them can share one;</li>
+<li>the number of parts divided by the most parts any single piece can hold.</li></ul>
+<p>With several stock lengths the bound is a cost: the parts' total length spread over the cheapest stock per unit length, as if pieces could be glued together. That bound is usually not reachable, so a small gap with several lengths does not mean the plan is poor. The result always says whether the plan is <em>proven optimal</em> and, if not, how far it can be from the bound.</p>
+<h2>Limits</h2>
+<ul><li>Straight cuts only. Mitres, angles and grain direction are not modelled.</li>
+<li>Use one material and cross section per plan. The limits are 5,000 parts, 200 part rows and 20 stock rows. A large job can reach the search limit before the optimizer finds a feasible arrangement.</li>
+<li>StickPlan rounds each length to 1/1024 in or 0.001 mm before planning. Switching between metric and inches rounds again. Keep the original units for tight fits, and check dimensions against your actual stock.</li>
+<li>One length can be up to 150 m in metric mode or 146,484 in in inch mode. Use a decimal point. A comma followed by three digits in a number like 1,200 marks thousands.</li>
+<li>Waste includes all material outside the parts, including offcuts you plan to keep. A price of zero lets you account for stock you already own.</li>
+<li>The order of cuts on the diagram is longest first. Cut order does not change the material used.</li></ul>
+<p>The solver is one small JavaScript file you can read: <a href="/stickplan/js/cutlist.js">cutlist.js</a>.</p>
+<p><a href="/stickplan/">Open the lumber optimizer</a> or the <a href="/stickplan/metal-pipe-cut-list/">pipe and steel version</a>.</p></article>
+</main>
+<footer class="foot no-print"><div class="wrap">
+  <p>StickPlan plans straight cuts from stock lengths: boards, studs, trim, pipe, tube and bar. Free, no account. What you type stays in your browser.</p>
+  <p><a href="/stickplan/how-it-works/">How the plan is made</a> · <a href="/stickplan/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-base="/stitchsum">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crochet Circle &amp; Amigurumi Ball Calculator</title>
+<meta name="description" content="Make a crochet circle or amigurumi ball with staggered increases. Choose your first round and get instructions and stitch counts for every round.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/stitchsum/crochet-circle/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stitchsum">
+<meta property="og:title" content="Crochet Circle &amp; Amigurumi Ball Calculator">
+<meta property="og:description" content="Make a crochet circle or amigurumi ball with staggered increases. Choose your first round and get instructions and stitch counts for every round.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/stitchsum/crochet-circle/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/stitchsum/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stitchsum knitting and crochet calculators with a chart showing 12 increases over 84 stitches">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="/stitchsum/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/stitchsum/css/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Crochet circle and amigurumi ball calculator","url":"https://sashakud2222-creator.github.io/stitchsum/crochet-circle/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many stitches do I add in each round of a crochet circle?","acceptedAnswer":{"@type":"Answer","text":"As many as the first round. Start with 6 sc and add 6 each round: 6, 12, 18, 24… Round k has 6 × k stitches. With hdc start with 8, with dc about 12."}},{"@type":"Question","name":"Why does my circle look like a hexagon?","acceptedAnswer":{"@type":"Answer","text":"The increases stack on top of each other and make corners. Staggering can help. On every other round, start halfway into the repeat. The calculator does this when \"Stagger increases\" is ticked."}},{"@type":"Question","name":"How many rounds should a ball work even?","acceptedAnswer":{"@type":"Answer","text":"For a round ball, about one round fewer than the increase rounds: 6 increase rounds to 36 sts, then 5 even rounds, then decrease back down. Extra rounds make the shape longer. Your tension and yarn also affect the shape."}}]}]</script>
+<script type="module" src="/stitchsum/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" translate="no" href="/stitchsum/" aria-label="Stitchsum home"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path d="M1 1h24v24H1zM9 1v24M17 1v24M1 9h24M1 17h24" fill="none" stroke="#26211d" stroke-width="1.2"/><rect x="9" y="9" width="8" height="8" fill="currentColor"/><path d="M10.5 15.5 15.5 10.5" stroke="#fff" stroke-width="1.5"/></svg>Stitchsum</a>
+  <nav aria-label="Calculators"><ul>
+    <li><a href="/stitchsum/">Knitting</a></li>
+    <li><a href="/stitchsum/shaping-over-rows/">Shaping</a></li>
+    <li><a href="/stitchsum/gauge-converter/">Gauge</a></li>
+    <li><a href="/stitchsum/crochet-increase-evenly/">Crochet</a></li>
+    <li><a href="/stitchsum/crochet-circle/" aria-current="page">Circles</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="lead"><h1>Crochet circle and amigurumi ball</h1>
+<p>Choose the starting stitches and how big to go. See every round and stitch count in US terms, including the even rounds and decreases for a ball.</p></div>
+<div class="tool-wrap"><form autocomplete="off" id="tool" class="tool" data-tool="circle" novalidate>
+<fieldset class="segs"><legend>Shape</legend><label class="seg"><input type="radio" name="shape" value="circle" checked><span>Flat circle</span></label><label class="seg"><input type="radio" name="shape" value="ball"><span>Ball</span></label></fieldset>
+<div class="fields">
+<div class="field"><label for="st">Stitch</label><select id="st" name="st"><option value="sc" selected>sc</option><option value="hdc">hdc</option><option value="dc">dc</option></select></div>
+<div class="field"><label for="start">Stitches in round 1</label><input id="start" name="start" type="number" inputmode="numeric" min="3" max="24" value="6" aria-describedby="start-h"><small id="start-h">6 for sc, 8 hdc, 12 dc</small></div>
+<div class="field"><label for="rounds">Increase rounds</label><input id="rounds" name="rounds" type="number" inputmode="numeric" min="1" max="60" value="8" aria-describedby="rounds-h"><small id="rounds-h">Including round 1</small></div>
+<div class="field only-ball"><label for="even">Rounds worked even</label><input id="even" name="even" type="number" inputmode="numeric" min="0" max="60" value="7" aria-describedby="even-h"><small id="even-h">Usually increase rounds − 1</small></div>
+</div>
+<label class="check"><input type="checkbox" name="stagger" id="stagger" checked> Stagger increases (rounder circle)</label>
+<div class="buttons"><button type="submit" class="go" disabled>Write the rounds</button><button type="reset" class="quiet">Reset</button></div>
+<noscript><p class="error">The calculator needs JavaScript. The worked examples below show the method by hand.</p></noscript>
+</form><section id="out" class="sheet" aria-labelledby="out-h"><h2 id="out-h" tabindex="-1">Your instructions</h2><p class="empty">Enter your numbers to write the pattern.</p></section></div>
+<div class="more"><section class="prose"><h2>The circle rule</h2>
+<p>A flat circle grows by the same number of stitches every round, the number you started with. With 6 sc: round 1 has 6, round 2 has 12, round k has 6 × k. Each round after the first has 6 wedges of (k − 2) plain stitches and 1 increase. If the circle cups or ripples, adjust the starting count and test again.</p>
+<h2>A small ball, written out</h2>
+<ol class="round-list"><li><b>Rnd 1:</b> 6 sc in a magic ring. <span class="ct">(6 sts)</span></li><li><b>Rnd 2:</b> 2 Sc in each st around. <span class="ct">(12 sts)</span></li><li><b>Rnd 3:</b> [Sc in next st, 2 sc in next st] 6 times. <span class="ct">(18 sts)</span></li><li><b>Rnd 4:</b> Sc in next st, 2 sc in next st, [sc in next 2 sts, 2 sc in next st] 5 times, sc in next st. <span class="ct">(24 sts)</span></li><li><b>Rnd 5–7:</b> Sc in each st around. <span class="ct">(24 sts)</span></li><li><b>Rnd 8:</b> Sc in next st, sc2tog, [sc in next 2 sts, sc2tog] 5 times, sc in next st. <span class="ct">(18 sts)</span></li><li><b>Rnd 9:</b> [Sc in next st, sc2tog] 6 times. <span class="ct">(12 sts)</span></li><li><b>Rnd 10:</b> Sc2tog 6 times. <span class="ct">(6 sts)</span></li></ol>
+<p>For one row or round spread evenly instead, see <a href="/stitchsum/crochet-increase-evenly/">crochet increase or decrease evenly</a>.</p>
+<h2>Questions crocheters ask</h2><h3>How many stitches do I add in each round of a crochet circle?</h3><p>As many as the first round. Start with 6 sc and add 6 each round: 6, 12, 18, 24… Round k has 6 × k stitches. With hdc start with 8, with dc about 12.</p><h3>Why does my circle look like a hexagon?</h3><p>The increases stack on top of each other and make corners. Staggering can help. On every other round, start halfway into the repeat. The calculator does this when &quot;Stagger increases&quot; is ticked.</p><h3>How many rounds should a ball work even?</h3><p>For a round ball, about one round fewer than the increase rounds: 6 increase rounds to 36 sts, then 5 even rounds, then decrease back down. Extra rounds make the shape longer. Your tension and yarn also affect the shape.</p></section><aside class="no-print"><ul class="tools-list"><li><h2>Other calculators</h2></li><li><a href="/stitchsum/"><strong>Increase or decrease evenly</strong><span>Spread increases or decreases across one row or round, written out stitch by stitch.</span></a></li><li><a href="/stitchsum/decrease-evenly-in-the-round/"><strong>Decrease evenly in the round</strong><span>Plan a decrease round for a hat, yoke or cuff.</span></a></li><li><a href="/stitchsum/shaping-over-rows/"><strong>Shaping over rows</strong><span>Sleeves, waists and crowns: "every 6th row 4 times, then every 8th row 3 times".</span></a></li><li><a href="/stitchsum/gauge-converter/"><strong>Gauge converter</strong><span>Your gauge versus the pattern: convert stitch and row counts, widths, inches and cm.</span></a></li><li><a href="/stitchsum/crochet-increase-evenly/"><strong>Crochet increase or decrease evenly</strong><span>The same even spacing for sc, hdc and dc rows and rounds.</span></a></li></ul></aside></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Stitchsum is a set of free knitting and crochet calculators. Every result is worked out in your browser and shows its arithmetic, so you can check it before you pick up the needles.</p>
+  <p><a href="/stitchsum/">Increase or decrease evenly</a> · <a href="/stitchsum/decrease-evenly-in-the-round/">Decrease evenly in the round</a> · <a href="/stitchsum/shaping-over-rows/">Shaping over rows</a> · <a href="/stitchsum/gauge-converter/">Gauge converter</a> · <a href="/stitchsum/crochet-increase-evenly/">Crochet increase or decrease evenly</a> · <a href="/stitchsum/crochet-circle/">Crochet circle and amigurumi ball</a> · <a href="/stitchsum/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>

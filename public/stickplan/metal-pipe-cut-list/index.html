@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-base="/stickplan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:">
+<title>Pipe, Tube and Steel Cut List Optimizer (mm or inches)</title>
+<meta name="description" content="Plan cuts in pipe, steel bar, tube or aluminium extrusion. Set stock limits, kerf and trim in mm or inches. Print patterns and track reusable offcuts.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/stickplan/metal-pipe-cut-list/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StickPlan">
+<meta property="og:title" content="Pipe, Tube and Steel Cut List Optimizer (mm or inches)">
+<meta property="og:description" content="Plan cuts in pipe, steel bar, tube or aluminium extrusion. Set stock limits, kerf and trim in mm or inches. Print patterns and track reusable offcuts.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/stickplan/metal-pipe-cut-list/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/stickplan/og.png">
+<meta name="theme-color" content="#f4efe4">
+<link rel="icon" href="/stickplan/favicon.svg" type="image/svg+xml">
+
+
+<link rel="stylesheet" href="/stickplan/css/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"StickPlan pipe and steel cut list optimizer","url":"https://sashakud2222-creator.github.io/stickplan/metal-pipe-cut-list/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What kerf should I use for steel?","acceptedAnswer":{"@type":"Answer","text":"Enter the width of material lost per cut. The frame example assumes 3 mm. Replace it with the loss you measure for your own material and tool."}},{"@type":"Question","name":"Why trim the ends of a bar?","acceptedAnswer":{"@type":"Answer","text":"Set aside any unusable length at the ends. For example, 5 mm of trim at each end reduces a 6,000 mm bar to 5,990 mm. Trim counts toward waste."}},{"@type":"Question","name":"Can I use offcuts I already have?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add the offcut length as stock, enter its quantity under Have and set its price to 0. Add prices for the new bars. The optimizer can then use free pieces to reduce the cost."}},{"@type":"Question","name":"Are mitre cuts handled?","acceptedAnswer":{"@type":"Answer","text":"Every length is treated as a straight cut. For mitred frame parts, enter the long-point length of each part; the angle itself is not modelled."}}]}]</script>
+<script type="module" src="/stickplan/js/app.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/stickplan/" aria-label="StickPlan home" translate="no"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><rect x="1.5" y="10" width="29" height="12" rx="1.5" fill="#e2c48e" stroke="currentColor" stroke-width="2"/><path d="M12 7v18M21 7v18" stroke="currentColor" stroke-width="2.5"/></svg>StickPlan</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/stickplan/">Lumber</a></li>
+    <li><a href="/stickplan/metal-pipe-cut-list/" aria-current="page">Pipe & steel</a></li>
+    <li><a href="/stickplan/how-it-works/">Kerf & method</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="lead"><h1>Cut list optimizer for pipe, tube and steel bar</h1>
+<p>Plan a frame, railing or rack from stock bars. Millimetres by default; inches and feet work too. Saw kerf and end trim are counted, and bars you already have can be used first.</p></div>
+<form id="cl-form" class="tool" data-page="metal" data-preset="steel-frame" data-noun="bar" novalidate>
+  <div class="setup"><div class="presets"><label for="preset">Start from an example</label>
+    <div class="inline"><select id="preset"><option value="workbench">2x4 workbench from 8 ft studs</option><option value="shelving">Shelving unit from 8, 10 and 12 ft boards (example prices)</option><option value="balusters">Deck balusters from 8 ft 2x2s</option><option value="raised-bed">Raised garden bed from 3.6 m and 4.8 m timber (cm)</option><option value="steel-frame" selected>Welded steel frame from 6 m tube (mm)</option><option value="handrail">Pipe handrail from 21 ft sticks (inches)</option><option value="extrusion">Aluminium extrusion frame, bars on hand + 3 m bars (m)</option></select>
+    <button type="button" id="load-preset">Load example</button><button type="button" class="quiet" data-act="clear">Clear list</button></div></div>
+    <div class="field"><label for="unit">Units</label><select id="unit"><option value="in">Inches</option><option value="mm" selected>Millimetres</option><option value="cm">Centimetres</option><option value="m">Metres</option></select></div>
+  </div>
+  <div class="cols">
+    <fieldset class="box"><legend>Parts to cut</legend>
+      <div class="colhead" aria-hidden="true"><span>Length</span><span>Qty</span><span>Label</span></div>
+      <ul class="rows" id="parts"><li class="row" aria-label="Part 1"><label class="f"><span class="lbl">Length</span><input class="p-len" value="1200" autocomplete="off" spellcheck="false" enterkeyhint="done"></label><label class="f"><span class="lbl">Qty</span><input class="p-qty" value="4" autocomplete="off" spellcheck="false" inputmode="numeric"></label><label class="f"><span class="lbl">Label <i>optional</i></span><input class="p-lab" value="Top rail" autocomplete="off" spellcheck="false" maxlength="24"></label><button type="button" class="rm" aria-label="Remove part 1"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></li><li class="row" aria-label="Part 2"><label class="f"><span class="lbl">Length</span><input class="p-len" value="800" autocomplete="off" spellcheck="false" enterkeyhint="done"></label><label class="f"><span class="lbl">Qty</span><input class="p-qty" value="4" autocomplete="off" spellcheck="false" inputmode="numeric"></label><label class="f"><span class="lbl">Label <i>optional</i></span><input class="p-lab" value="Side rail" autocomplete="off" spellcheck="false" maxlength="24"></label><button type="button" class="rm" aria-label="Remove part 2"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></li><li class="row" aria-label="Part 3"><label class="f"><span class="lbl">Length</span><input class="p-len" value="750" autocomplete="off" spellcheck="false" enterkeyhint="done"></label><label class="f"><span class="lbl">Qty</span><input class="p-qty" value="6" autocomplete="off" spellcheck="false" inputmode="numeric"></label><label class="f"><span class="lbl">Label <i>optional</i></span><input class="p-lab" value="Leg" autocomplete="off" spellcheck="false" maxlength="24"></label><button type="button" class="rm" aria-label="Remove part 3"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></li><li class="row" aria-label="Part 4"><label class="f"><span class="lbl">Length</span><input class="p-len" value="450" autocomplete="off" spellcheck="false" enterkeyhint="done"></label><label class="f"><span class="lbl">Qty</span><input class="p-qty" value="8" autocomplete="off" spellcheck="false" inputmode="numeric"></label><label class="f"><span class="lbl">Label <i>optional</i></span><input class="p-lab" value="Brace" autocomplete="off" spellcheck="false" maxlength="24"></label><button type="button" class="rm" aria-label="Remove part 4"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></li></ul>
+      <button type="button" class="add" data-add="parts">Add a part</button>
+    </fieldset>
+    <div class="side">
+      <fieldset class="box"><legend>Stock lengths</legend>
+        <div class="colhead" aria-hidden="true"><span>Length</span><span>Have</span><span>Price each</span></div>
+        <ul class="rows" id="stocks"><li class="row" aria-label="Stock 1"><label class="f"><span class="lbl">Length</span><input class="s-len" value="6000" autocomplete="off" spellcheck="false" enterkeyhint="done"></label><label class="f"><span class="lbl">Have <i>max</i></span><input class="s-qty" value="" autocomplete="off" spellcheck="false" inputmode="numeric" placeholder="any"></label><label class="f"><span class="lbl">Price each <i>optional</i></span><input class="s-price" value="" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="button" class="rm" aria-label="Remove stock 1"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></li></ul>
+        <button type="button" class="add" data-add="stocks">Add a stock length</button>
+        <p class="note">Leave <em>Have</em> blank for unlimited stock. To minimize cost, enter every price in the same currency. Use 0 for pieces you already own.</p>
+      </fieldset>
+      <fieldset class="box settings"><legend>Kerf, trim and offcuts</legend>
+        <div class="field"><label for="kerf">Kerf (blade width)</label><input id="kerf" value="3" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="trim">Trim each end</label><input id="trim" value="5" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="keep">Keep offcuts from</label><input id="keep" value="300" autocomplete="off" spellcheck="false"></div>
+      </fieldset>
+    </div>
+  </div>
+  <p class="hint">Try <code>23 5/8</code>, <code>23.625</code>, <code>7'6"</code>, <code>8 ft</code>, <code>2440 mm</code> or <code>2.4 m</code>. Use a decimal point.</p>
+  <div id="cl-msg" class="error" role="alert" tabindex="-1"></div>
+  <p class="note" id="save-note" role="status" hidden></p>
+  <button type="submit" class="go">Plan the cuts</button>
+  <noscript><p class="error">The optimizer runs in your browser and needs JavaScript.</p></noscript>
+</form>
+<template id="tpl-parts"><li class="row" aria-label="Part 1"><label class="f"><span class="lbl">Length</span><input class="p-len" value="" autocomplete="off" spellcheck="false" enterkeyhint="done"></label><label class="f"><span class="lbl">Qty</span><input class="p-qty" value="1" autocomplete="off" spellcheck="false" inputmode="numeric"></label><label class="f"><span class="lbl">Label <i>optional</i></span><input class="p-lab" value="" autocomplete="off" spellcheck="false" maxlength="24"></label><button type="button" class="rm" aria-label="Remove part 1"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></li></template><template id="tpl-stocks"><li class="row" aria-label="Stock 1"><label class="f"><span class="lbl">Length</span><input class="s-len" value="" autocomplete="off" spellcheck="false" enterkeyhint="done"></label><label class="f"><span class="lbl">Have <i>max</i></span><input class="s-qty" value="" autocomplete="off" spellcheck="false" inputmode="numeric" placeholder="any"></label><label class="f"><span class="lbl">Price each <i>optional</i></span><input class="s-price" value="" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="button" class="rm" aria-label="Remove stock 1"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></li></template>
+<section id="cl-out" class="out" hidden></section>
+<p id="cl-status" class="sr-only" role="status"></p>
+<section class="prose no-print"><h2>Working with bar stock</h2>
+<p>Enter the lengths you will receive, including any cuts made for transport. If a supplier quotes 4 per metre and delivers 6 m bars, enter 24 as the price per bar. List existing offcuts separately with a quantity and a price of 0.</p>
+<p>Plan each tube size or material separately. The optimizer treats all listed stock as interchangeable. See <a href="/stickplan/how-it-works/">how kerf and trim affect the cut list</a>.</p></section>
+<section class="prose faq no-print"><h2>Questions</h2><h3>What kerf should I use for steel?</h3><p>Enter the width of material lost per cut. The frame example assumes 3 mm. Replace it with the loss you measure for your own material and tool.</p><h3>Why trim the ends of a bar?</h3><p>Set aside any unusable length at the ends. For example, 5 mm of trim at each end reduces a 6,000 mm bar to 5,990 mm. Trim counts toward waste.</p><h3>Can I use offcuts I already have?</h3><p>Yes. Add the offcut length as stock, enter its quantity under Have and set its price to 0. Add prices for the new bars. The optimizer can then use free pieces to reduce the cost.</p><h3>Are mitre cuts handled?</h3><p>Every length is treated as a straight cut. For mitred frame parts, enter the long-point length of each part; the angle itself is not modelled.</p></section>
+</main>
+<footer class="foot no-print"><div class="wrap">
+  <p>StickPlan plans straight cuts from stock lengths: boards, studs, trim, pipe, tube and bar. Free, no account. What you type stays in your browser.</p>
+  <p><a href="/stickplan/how-it-works/">How the plan is made</a> · <a href="/stickplan/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>

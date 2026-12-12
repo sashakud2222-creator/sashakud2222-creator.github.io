@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-base="/stitchsum">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleeve Decrease Calculator – shaping over rows</title>
+<meta name="description" content="Space increases and decreases across rows for sleeves, raglans, waists and hat crowns. Get a printable schedule with each shaping row and stitch count.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/stitchsum/shaping-over-rows/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stitchsum">
+<meta property="og:title" content="Sleeve Decrease Calculator – shaping over rows">
+<meta property="og:description" content="Space increases and decreases across rows for sleeves, raglans, waists and hat crowns. Get a printable schedule with each shaping row and stitch count.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/stitchsum/shaping-over-rows/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/stitchsum/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stitchsum knitting and crochet calculators with a chart showing 12 increases over 84 stitches">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="/stitchsum/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/stitchsum/css/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Shaping over rows calculator","url":"https://sashakud2222-creator.github.io/stitchsum/shaping-over-rows/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I space sleeve decreases?","acceptedAnswer":{"@type":"Answer","text":"Work out how many shaping rows you need, then divide the rows by it. Decreasing 64 to 44 stitches, 1 at each end, is 10 decrease rows. Over 90 rows that is one every 9 rows: Decrease 1 st at each end of every 9th row 10 times. (44 sts, 90 rows.)"}},{"@type":"Question","name":"What does \"every 6th row\" mean?","acceptedAnswer":{"@type":"Answer","text":"Work 5 rows without shaping and shape on the 6th. Then start counting again. The first shaping row is row 6 of the section, not row 1."}},{"@type":"Question","name":"Why do some patterns only use even numbers, like every 4th or 6th row?","acceptedAnswer":{"@type":"Answer","text":"With even gaps every shaping row falls on the same side of the work, usually the right side, where decreases are easiest to work and see. Tick \"Even gaps only\" to get that kind of schedule."}},{"@type":"Question","name":"What if the rows do not divide evenly?","acceptedAnswer":{"@type":"Answer","text":"The calculator mixes two gaps that differ by one row (or two, for even gaps only), for example every 7th row 8 times, then every 8th row twice. Choose whether the shorter or longer gaps come first."}},{"@type":"Question","name":"Can I use it for hat crowns or raglans?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set the stitches changed per shaping round, for example 8 for an eight-wedge crown or 8 for a raglan (2 at each of 4 seams), and the number of rounds."}}]}]</script>
+<script type="module" src="/stitchsum/js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" translate="no" href="/stitchsum/" aria-label="Stitchsum home"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26"><path d="M1 1h24v24H1zM9 1v24M17 1v24M1 9h24M1 17h24" fill="none" stroke="#26211d" stroke-width="1.2"/><rect x="9" y="9" width="8" height="8" fill="currentColor"/><path d="M10.5 15.5 15.5 10.5" stroke="#fff" stroke-width="1.5"/></svg>Stitchsum</a>
+  <nav aria-label="Calculators"><ul>
+    <li><a href="/stitchsum/">Knitting</a></li>
+    <li><a href="/stitchsum/shaping-over-rows/" aria-current="page">Shaping</a></li>
+    <li><a href="/stitchsum/gauge-converter/">Gauge</a></li>
+    <li><a href="/stitchsum/crochet-increase-evenly/">Crochet</a></li>
+    <li><a href="/stitchsum/crochet-circle/">Circles</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="lead"><h1>Shaping over rows</h1>
+<p>Sleeves, waists, raglans and crowns: go from one stitch count to another over a set number of rows, with the shaping spaced as evenly as the numbers allow.</p></div>
+<div class="tool-wrap"><form autocomplete="off" id="tool" class="tool" data-tool="rows" novalidate>
+<fieldset class="segs"><legend>Working</legend><label class="seg"><input type="radio" name="flat" value="flat" checked><span>Flat, in rows</span></label><label class="seg"><input type="radio" name="flat" value="round"><span>In the round</span></label></fieldset>
+<div class="fields">
+<div class="field"><label for="from">Stitches at start</label><input id="from" name="from" type="number" inputmode="numeric" min="1" max="5000" value="64"></div>
+<div class="field"><label for="to">Stitches at end</label><input id="to" name="to" type="number" inputmode="numeric" min="1" max="5000" value="44"></div>
+<div class="field"><label for="rows">Rows to shape over</label><input id="rows" name="rows" type="number" inputmode="numeric" min="1" max="2000" value="90"></div>
+<div class="field"><label for="per">Per shaping row</label><input id="per" name="per" type="number" inputmode="numeric" min="1" max="100" value="2" aria-describedby="per-h"><small id="per-h">Stitches. 2 = one at each end, or one each side of a marker</small></div>
+</div>
+<details class="field wide" id="lenbox"><summary>Rows from a length and row gauge</summary>
+<div class="fields two">
+<div class="field"><label for="len">Length</label><input id="len" name="len" type="number" inputmode="decimal" min="0.1" max="500" step="any" value="30"></div>
+<div class="field"><label for="lenu">Unit</label><select id="lenu" name="lenu"><option value="cm" selected>cm</option><option value="in">in</option></select></div>
+<div class="field"><label for="rg">Rows per 10 cm / 4 in</label><input id="rg" name="rg" type="number" inputmode="decimal" min="1" max="200" step="any" value="30"></div>
+</div><p class="note" id="len-out" aria-live="polite"></p></details>
+<label class="check only-flat"><input type="checkbox" name="even" id="even"> Even gaps only (all shaping on the same side)</label>
+<div class="field wide"><label for="order">Which gaps first</label><select id="order" name="order"><option value="short-first" selected>Shorter gaps first (faster shaping first)</option><option value="long-first">Longer gaps first</option></select></div>
+<div class="buttons"><button type="submit" class="go" disabled>Write the schedule</button><button type="reset" class="quiet">Reset</button></div>
+<noscript><p class="error">The calculator needs JavaScript. The worked examples below show the method by hand.</p></noscript>
+</form><section id="out" class="sheet" aria-labelledby="out-h"><h2 id="out-h" tabindex="-1">Your instructions</h2><p class="empty">Enter your numbers to write the pattern.</p></section></div>
+<div class="more"><section class="prose"><h2>The sleeve sum, by hand</h2>
+<ol><li>Stitches to lose (or gain): 64 − 44 = 20.</li><li>Shaping rows: 20 ÷ 2 per row = 10.</li><li>Gap: 90 rows ÷ 10 = 9, so a decrease row every 9th row.</li></ol><p class="example">Decrease 1 st at each end of every 9th row 10 times. (44 sts, 90 rows.)</p>
+<p>A sleeve from cuff up, 48 to 72 stitches over 100 rows, with even gaps so every increase lands on the same side: 12 increase rows, 50 pairs of rows, 50 ÷ 12 = 4.17 pairs.</p><p class="example">Increase 1 st at each end of every 8th row 10 times, then every 10th row twice. (72 sts, 100 rows.)</p>
+<p>If the rows you have come from a measurement, open <em>Rows from a length</em> in the form: 30 cm at 30 rows per 10 cm is 90 rows. For the stitch counts themselves from a different gauge, use the <a href="/stitchsum/gauge-converter/">gauge converter</a>.</p>
+<h2>Questions knitters ask</h2><h3>How do I space sleeve decreases?</h3><p>Work out how many shaping rows you need, then divide the rows by it. Decreasing 64 to 44 stitches, 1 at each end, is 10 decrease rows. Over 90 rows that is one every 9 rows: Decrease 1 st at each end of every 9th row 10 times. (44 sts, 90 rows.)</p><h3>What does &quot;every 6th row&quot; mean?</h3><p>Work 5 rows without shaping and shape on the 6th. Then start counting again. The first shaping row is row 6 of the section, not row 1.</p><h3>Why do some patterns only use even numbers, like every 4th or 6th row?</h3><p>With even gaps every shaping row falls on the same side of the work, usually the right side, where decreases are easiest to work and see. Tick &quot;Even gaps only&quot; to get that kind of schedule.</p><h3>What if the rows do not divide evenly?</h3><p>The calculator mixes two gaps that differ by one row (or two, for even gaps only), for example every 7th row 8 times, then every 8th row twice. Choose whether the shorter or longer gaps come first.</p><h3>Can I use it for hat crowns or raglans?</h3><p>Yes. Set the stitches changed per shaping round, for example 8 for an eight-wedge crown or 8 for a raglan (2 at each of 4 seams), and the number of rounds.</p></section><aside class="no-print"><ul class="tools-list"><li><h2>Other calculators</h2></li><li><a href="/stitchsum/"><strong>Increase or decrease evenly</strong><span>Spread increases or decreases across one row or round, written out stitch by stitch.</span></a></li><li><a href="/stitchsum/decrease-evenly-in-the-round/"><strong>Decrease evenly in the round</strong><span>Plan a decrease round for a hat, yoke or cuff.</span></a></li><li><a href="/stitchsum/gauge-converter/"><strong>Gauge converter</strong><span>Your gauge versus the pattern: convert stitch and row counts, widths, inches and cm.</span></a></li><li><a href="/stitchsum/crochet-increase-evenly/"><strong>Crochet increase or decrease evenly</strong><span>The same even spacing for sc, hdc and dc rows and rounds.</span></a></li><li><a href="/stitchsum/crochet-circle/"><strong>Crochet circle and amigurumi ball</strong><span>Flat circles and balls written round by round, with staggered increases.</span></a></li></ul></aside></div>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Stitchsum is a set of free knitting and crochet calculators. Every result is worked out in your browser and shows its arithmetic, so you can check it before you pick up the needles.</p>
+  <p><a href="/stitchsum/">Increase or decrease evenly</a> · <a href="/stitchsum/decrease-evenly-in-the-round/">Decrease evenly in the round</a> · <a href="/stitchsum/shaping-over-rows/">Shaping over rows</a> · <a href="/stitchsum/gauge-converter/">Gauge converter</a> · <a href="/stitchsum/crochet-increase-evenly/">Crochet increase or decrease evenly</a> · <a href="/stitchsum/crochet-circle/">Crochet circle and amigurumi ball</a> · <a href="/stitchsum/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>
