@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:">
+<title>Golf Pairings Generator: free, printable | Tee Ledger</title>
+<meta name="description" content="Free golf pairings generator for 2 to 48 golfers over up to 10 rounds. Fewer repeat partners, optional handicap balance and printable sheets.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/golf-pairings/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tee Ledger">
+<meta property="og:title" content="Golf Pairings Generator: free, printable | Tee Ledger">
+<meta property="og:description" content="Free golf pairings generator for 2 to 48 golfers over up to 10 rounds. Fewer repeat partners, optional handicap balance and printable sheets.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/golf-pairings/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/golf-pairings/og.png">
+<meta name="theme-color" content="#0f3a24">
+<link rel="icon" href="/golf-pairings/favicon.svg" type="image/svg+xml">
+
+
+<link rel="stylesheet" href="/golf-pairings/css/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Golf Pairings Generator","url":"https://sashakud2222-creator.github.io/golf-pairings/","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the generator decide who plays together?","acceptedAnswer":{"@type":"Answer","text":"It counts how many rounds each pair of golfers shares and minimises the sum of the squares of those counts. Squaring makes a third round together much worse than a second one, so repeats are spread out instead of piling up on a few golfers."}},{"@type":"Question","name":"What if the number of golfers does not divide into foursomes?","acceptedAnswer":{"@type":"Answer","text":"Groups are made as even as possible and never leave anyone alone: 13 golfers become one foursome and three threesomes, 10 become a foursome and two threesomes. Everyone plays every round."}},{"@type":"Question","name":"How do handicaps change the draw?","acceptedAnswer":{"@type":"Answer","text":"If you type a handicap after each name, group handicap averages are kept close within each round. Handicaps only break ties: the draw never accepts an extra repeat pairing to improve the handicap balance."}},{"@type":"Question","name":"Is there an app or a sign-up?","acceptedAnswer":{"@type":"Answer","text":"No. It runs in your browser. Your list is saved in this browser only so you can come back to it, and nothing is uploaded."}},{"@type":"Question","name":"Can I print it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Print gives one sheet with every round and group, space for tee times, and the who-played-with-whom table."}}]}]</script>
+<script type="module" src="/golf-pairings/js/app.js"></script>
+<script src="/golf-pairings/js/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/golf-pairings/" aria-label="Tee Ledger home" translate="no"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32"><path d="M10 29V3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M11 4l13 5-13 5z" fill="#e8c766"/><ellipse cx="13" cy="29" rx="9" ry="2" fill="currentColor" opacity=".45"/></svg>Tee Ledger</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/golf-pairings/" aria-current="page">Pairings</a></li>
+    <li><a href="/golf-pairings/golf-trip-pairings/">Golf trip</a></li>
+    <li><a href="/golf-pairings/golf-scramble-teams/">Scramble teams</a></li>
+    <li><a href="/golf-pairings/social-golfer-problem/">The math</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="lead"><h1>Golf pairings generator</h1>
+<p>List your golfers, pick foursomes or threesomes and the number of rounds. Every round gets new playing partners where the numbers allow it, and you see how fair the draw is before the first tee time.</p></div>
+<form id="gp-form" class="gen no-print" data-unit="Group" novalidate>
+  <div class="grid">
+    <div class="field"><label for="names">Golfer names, one per line</label>
+      <textarea id="names" name="names" rows="7" autocomplete="off" spellcheck="false" aria-describedby="names-help" placeholder="Optional. Leave empty to use numbers."></textarea>
+      <p id="names-help" class="sub">Optional handicap after a comma, e.g. <span translate="no">Dana Reyes, 14.2</span>. Groups are then balanced by handicap.</p></div>
+    <div class="field narrow"><label for="count">or number of golfers</label>
+      <input id="count" name="count" type="number" inputmode="numeric" min="2" max="48" value="12"></div>
+  </div>
+  <div class="row">
+    <fieldset class="segs"><legend>Group size</legend>
+      <label class="seg"><input type="radio" name="size" value="4" checked><span>Foursomes</span></label><label class="seg"><input type="radio" name="size" value="3"><span>Threesomes</span></label><label class="seg"><input type="radio" name="size" value="2"><span>Twosomes</span></label>
+    </fieldset>
+    <div class="field narrow"><label for="rounds">Rounds</label><input id="rounds" name="rounds" type="number" inputmode="numeric" min="1" max="10" value="3"></div>
+  </div>
+  <p id="gp-hint" class="hint" aria-live="polite"></p>
+  <p id="gp-msg" tabindex="-1" class="error" role="alert"></p>
+  <button type="submit" class="go" disabled>Make pairings</button>
+  <noscript><p class="error">The generator needs JavaScript. The <a href="/golf-pairings/golf-trip-pairings/">printable trip tables</a> work without it.</p></noscript>
+</form>
+<section id="gp-out" class="out" hidden></section>
+<section class="prose no-print"><h2>How to use it</h2>
+<ol><li>Type one golfer per line, or just enter how many golfers you have and hand out numbers.</li>
+<li>Pick the group size and the number of rounds (days, matches or nines).</li>
+<li>Check the summary: the most rounds any two golfers share, and how many pairs never play together.</li>
+<li>Print the sheet or copy it into the group chat. Reshuffle if you want a different draw with the same quality.</li></ol>
+<p>Planning a multi-day trip? The <a href="/golf-pairings/golf-trip-pairings/">golf trip pairings</a> page has ready-made rotations for 8, 12 and 16 golfers. For a scramble with balanced teams, use the <a href="/golf-pairings/golf-scramble-teams/">scramble team generator</a>.</p></section>
+<section class="prose no-print"><h2>How fair can it get?</h2>
+<p>Some repeats are forced by arithmetic. With 12 golfers in foursomes there are only three groups, so from round 2 on every foursome must contain at least two golfers who already played together. With 16 golfers, five rounds where nobody repeats a playing partner are possible, and the generator finds them. Each draw is checked against a lower bound, and the summary says when no better draw exists. <a href="/golf-pairings/social-golfer-problem/">More on the math</a>.</p></section>
+<section class="prose faq no-print"><h2>Questions organizers ask</h2><h3>How does the generator decide who plays together?</h3><p>It counts how many rounds each pair of golfers shares and minimises the sum of the squares of those counts. Squaring makes a third round together much worse than a second one, so repeats are spread out instead of piling up on a few golfers.</p><h3>What if the number of golfers does not divide into foursomes?</h3><p>Groups are made as even as possible and never leave anyone alone: 13 golfers become one foursome and three threesomes, 10 become a foursome and two threesomes. Everyone plays every round.</p><h3>How do handicaps change the draw?</h3><p>If you type a handicap after each name, group handicap averages are kept close within each round. Handicaps only break ties: the draw never accepts an extra repeat pairing to improve the handicap balance.</p><h3>Is there an app or a sign-up?</h3><p>No. It runs in your browser. Your list is saved in this browser only so you can come back to it, and nothing is uploaded.</p><h3>Can I print it?</h3><p>Yes. Print gives one sheet with every round and group, space for tee times, and the who-played-with-whom table.</p></section>
+</main>
+<footer class="foot no-print"><div class="wrap">
+  <p>Tee Ledger draws golf pairings for weekend groups, golf trips and scrambles: fewer repeat playing partners, optional handicap balance, printable sheets. Free, no account. Names stay in your browser.</p>
+  <p><a href="/golf-pairings/social-golfer-problem/">How good can a rotation be?</a> · <a href="/golf-pairings/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>

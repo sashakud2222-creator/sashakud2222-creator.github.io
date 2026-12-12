@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:">
+<title>Golf Scramble Team Generator: balanced by handicap</title>
+<meta name="description" content="Draw balanced golf scramble teams from your players’ handicaps. Foursomes or threesomes, team totals shown, printable, free and private.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/golf-pairings/golf-scramble-teams/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tee Ledger">
+<meta property="og:title" content="Golf Scramble Team Generator: balanced by handicap">
+<meta property="og:description" content="Draw balanced golf scramble teams from your players’ handicaps. Foursomes or threesomes, team totals shown, printable, free and private.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/golf-pairings/golf-scramble-teams/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/golf-pairings/og.png">
+<meta name="theme-color" content="#0f3a24">
+<link rel="icon" href="/golf-pairings/favicon.svg" type="image/svg+xml">
+
+
+<link rel="stylesheet" href="/golf-pairings/css/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Golf Scramble Team Generator","url":"https://sashakud2222-creator.github.io/golf-pairings/golf-scramble-teams/","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are scramble teams balanced?","acceptedAnswer":{"@type":"Answer","text":"Each team’s average handicap is kept as close as possible to the field average. With equal team sizes that means team totals are close. A swap search tries moving golfers between teams and keeps every move that narrows the gap."}},{"@type":"Question","name":"Which handicap should I enter?","acceptedAnswer":{"@type":"Answer","text":"Whatever number your event uses: Handicap Index, course handicap or a house number. This tool does not calculate handicaps or team allowances. The World Handicap System is the official system, and your committee sets the allowance."}},{"@type":"Question","name":"What if the field does not divide into teams of four?","acceptedAnswer":{"@type":"Answer","text":"You get a mix of foursomes and threesomes, never a single. Teams are compared by average, so a threesome is balanced against the same per-golfer level."}},{"@type":"Question","name":"Can I draw new teams for a second day?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set rounds to 2 or more. Each day gets balanced teams, and golfers are mixed so they play with new teammates."}}]}]</script>
+<script type="module" src="/golf-pairings/js/app.js"></script>
+<script src="/golf-pairings/js/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/golf-pairings/" aria-label="Tee Ledger home" translate="no"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32"><path d="M10 29V3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M11 4l13 5-13 5z" fill="#e8c766"/><ellipse cx="13" cy="29" rx="9" ry="2" fill="currentColor" opacity=".45"/></svg>Tee Ledger</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/golf-pairings/">Pairings</a></li>
+    <li><a href="/golf-pairings/golf-trip-pairings/">Golf trip</a></li>
+    <li><a href="/golf-pairings/golf-scramble-teams/" aria-current="page">Scramble teams</a></li>
+    <li><a href="/golf-pairings/social-golfer-problem/">The math</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="lead"><h1>Golf scramble team generator</h1>
+<p>Type each golfer with a handicap and get teams with close handicap totals. Good for charity scrambles, league nights and member-guest days.</p></div>
+<form id="gp-form" class="gen no-print" data-unit="Team" novalidate>
+  <div class="grid">
+    <div class="field"><label for="names">Golfer names, one per line</label>
+      <textarea id="names" name="names" rows="7" autocomplete="off" spellcheck="false" aria-describedby="names-help" placeholder="Dana Reyes, 8.4&#10;Lou Park, 21&#10;Kit Moran, +1.2"></textarea>
+      <p id="names-help" class="sub">Add each golfer’s handicap after a comma. Use +2 for a plus handicap.</p></div>
+    <div class="field narrow"><label for="count">or number of golfers</label>
+      <input id="count" name="count" type="number" inputmode="numeric" min="2" max="48" value="16"></div>
+  </div>
+  <div class="row">
+    <fieldset class="segs"><legend>Team size</legend>
+      <label class="seg"><input type="radio" name="size" value="4" checked><span>4 per team</span></label><label class="seg"><input type="radio" name="size" value="3"><span>3 per team</span></label><label class="seg"><input type="radio" name="size" value="2"><span>2 per team</span></label>
+    </fieldset>
+    <div class="field narrow"><label for="rounds">Rounds</label><input id="rounds" name="rounds" type="number" inputmode="numeric" min="1" max="10" value="1"></div>
+  </div>
+  <p id="gp-hint" class="hint" aria-live="polite"></p>
+  <p id="gp-msg" tabindex="-1" class="error" role="alert"></p>
+  <button type="submit" class="go" disabled>Draw teams</button>
+  <noscript><p class="error">The generator needs JavaScript. The <a href="/golf-pairings/golf-trip-pairings/">printable trip tables</a> work without it.</p></noscript>
+</form>
+<section id="gp-out" class="out" hidden></section>
+<section class="prose no-print"><h2>What a balanced draw looks like</h2>
+<p>Sixteen sample golfers with handicaps from 2.1 to 31, drawn into four teams:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Sample scramble teams"><table class="st"><thead><tr><th scope="col">Team</th><th scope="col">Handicaps</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Team 1</th><td>7.8, 13.6, 16.8, 21.3</td><td>59.5</td></tr><tr><th scope="row">Team 2</th><td>6.0, 10.4, 19.5, 24.0</td><td>59.9</td></tr><tr><th scope="row">Team 3</th><td>2.1, 12.0, 18.0, 27.6</td><td>59.7</td></tr><tr><th scope="row">Team 4</th><td>4.5, 9.2, 15.1, 31.0</td><td>59.8</td></tr></tbody></table></div>
+<p>Each team gets a mix of low and high handicaps. A classic A/B/C/D draw (one golfer from each quarter of the field, drawn from a hat) gives a similar mix. The generator goes further and evens out the totals.</p></section>
+<section class="prose faq no-print"><h2>Questions organizers ask</h2><h3>How are scramble teams balanced?</h3><p>Each team’s average handicap is kept as close as possible to the field average. With equal team sizes that means team totals are close. A swap search tries moving golfers between teams and keeps every move that narrows the gap.</p><h3>Which handicap should I enter?</h3><p>Whatever number your event uses: Handicap Index, course handicap or a house number. This tool does not calculate handicaps or team allowances. The World Handicap System is the official system, and your committee sets the allowance.</p><h3>What if the field does not divide into teams of four?</h3><p>You get a mix of foursomes and threesomes, never a single. Teams are compared by average, so a threesome is balanced against the same per-golfer level.</p><h3>Can I draw new teams for a second day?</h3><p>Yes. Set rounds to 2 or more. Each day gets balanced teams, and golfers are mixed so they play with new teammates.</p></section>
+</main>
+<footer class="foot no-print"><div class="wrap">
+  <p>Tee Ledger draws golf pairings for weekend groups, golf trips and scrambles: fewer repeat playing partners, optional handicap balance, printable sheets. Free, no account. Names stay in your browser.</p>
+  <p><a href="/golf-pairings/social-golfer-problem/">How good can a rotation be?</a> · <a href="/golf-pairings/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>

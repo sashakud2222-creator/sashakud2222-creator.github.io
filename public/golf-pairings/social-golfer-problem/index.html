@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:">
+<title>The Social Golfer Problem, explained with real numbers</title>
+<meta name="description" content="The social golfer problem in plain English: how many rounds a group can play without repeating partners, known results, and a solver.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/golf-pairings/social-golfer-problem/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tee Ledger">
+<meta property="og:title" content="The Social Golfer Problem, explained with real numbers">
+<meta property="og:description" content="The social golfer problem in plain English: how many rounds a group can play without repeating partners, known results, and a solver.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/golf-pairings/social-golfer-problem/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/golf-pairings/og.png">
+<meta name="theme-color" content="#0f3a24">
+<link rel="icon" href="/golf-pairings/favicon.svg" type="image/svg+xml">
+
+
+<link rel="stylesheet" href="/golf-pairings/css/site.css">
+
+
+<script src="/golf-pairings/js/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/golf-pairings/" aria-label="Tee Ledger home" translate="no"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32"><path d="M10 29V3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M11 4l13 5-13 5z" fill="#e8c766"/><ellipse cx="13" cy="29" rx="9" ry="2" fill="currentColor" opacity=".45"/></svg>Tee Ledger</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/golf-pairings/">Pairings</a></li>
+    <li><a href="/golf-pairings/golf-trip-pairings/">Golf trip</a></li>
+    <li><a href="/golf-pairings/golf-scramble-teams/">Scramble teams</a></li>
+    <li><a href="/golf-pairings/social-golfer-problem/" aria-current="page">The math</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<article class="prose"><h1>The social golfer problem</h1>
+<p>Thirty-two golfers play once a week in eight foursomes. For how many weeks can they play so that no two golfers share a group more than once? That puzzle became known as the social golfer problem. It is a classic test for scheduling algorithms, and a very practical question for any golf trip or weekly group.</p>
+<h2>The counting limit</h2>
+<p>In a foursome, each golfer meets 3 new players. Among 32 golfers, everyone has 31 others to meet, so 31 ÷ 3 rounds it down to <strong>10 weeks at most</strong>. In general, with <em>n</em> golfers in groups of <em>s</em>, at most (n − 1) ÷ (s − 1) rounds, rounded down, can avoid every repeat.</p>
+<p>A second limit catches small groups. If there are fewer groups than golfers per group (12 golfers in three foursomes, for example), round 2 has to put at least two golfers from the same round-1 group together again. Then only one round without repeats is possible.</p>
+<h2>Known results</h2>
+<ul><li><strong>32 golfers, foursomes:</strong> 10 weeks is achievable. An explicit 10-week schedule was published by Alejandro Aguado in 2004 (see <a href="https://www.csplib.org/Problems/prob010/" rel="noopener">CSPLib problem 010</a>).</li>
+<li><strong>15 golfers, threesomes:</strong> this is Kirkman’s schoolgirl problem from 1850. Seven days work, so everyone meets everyone exactly once.</li>
+<li><strong>16 golfers, foursomes:</strong> five rounds with every pair together exactly once. The same works for 9 golfers in threesomes over four rounds.</li>
+<li><strong>Complete rotations</strong>, where every pair meets exactly once, exist for threesomes when the number of golfers leaves remainder 3 after dividing by 6 (9, 15, 21, …) and for foursomes when it leaves remainder 4 after dividing by 12 (16, 28, 40, …). These are results from design theory.</li></ul>
+<h2>What this generator reaches</h2>
+<p>The generator uses a fast randomised search, not a mathematical construction. This table shows how many rounds without any repeat it found at build time, with a fixed seed. Where it stops short of the limit, a better schedule may still exist.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Rounds without repeats"><table class="st"><thead><tr><th scope="col">Golfers</th><th scope="col">Group size</th><th scope="col">Groups</th><th scope="col">Limit</th><th scope="col">Found</th></tr></thead><tbody>
+<tr><th scope="row">9</th><td>3</td><td>3</td><td>4</td><td>4</td></tr><tr><th scope="row">12</th><td>3</td><td>4</td><td>5</td><td>4</td></tr><tr><th scope="row">15</th><td>3</td><td>5</td><td>7</td><td>7</td></tr><tr><th scope="row">21</th><td>3</td><td>7</td><td>10</td><td>9</td></tr><tr><th scope="row">8</th><td>4</td><td>2</td><td>1</td><td>1</td></tr><tr><th scope="row">12</th><td>4</td><td>3</td><td>1</td><td>1</td></tr><tr><th scope="row">16</th><td>4</td><td>4</td><td>5</td><td>5</td></tr><tr><th scope="row">20</th><td>4</td><td>5</td><td>6</td><td>5</td></tr><tr><th scope="row">24</th><td>4</td><td>6</td><td>7</td><td>5</td></tr><tr><th scope="row">28</th><td>4</td><td>7</td><td>9</td><td>6</td></tr><tr><th scope="row">32</th><td>4</td><td>8</td><td>10</td><td>7</td></tr>
+</tbody></table></div>
+<h2>When repeats cannot be avoided</h2>
+<p>A real group often plays more rounds than the limit allows. Then the question changes: who should repeat? The generator minimises the sum of squares of the rounds each pair shares. Two pairs that play together twice cost less than one pair that plays together three times, so repeats are shared out. Each result is checked against a lower bound from the same counting arguments. When the draw meets it, no schedule can do better on that measure.</p>
+<p><a class="button" href="/golf-pairings/?golfers=16&amp;size=4&amp;rounds=5">Try 16 golfers over 5 rounds</a></p>
+<p>The search code is one small JavaScript file: <a href="/golf-pairings/js/pairings.js">pairings.js</a>.</p></article>
+</main>
+<footer class="foot no-print"><div class="wrap">
+  <p>Tee Ledger draws golf pairings for weekend groups, golf trips and scrambles: fewer repeat playing partners, optional handicap balance, printable sheets. Free, no account. Names stay in your browser.</p>
+  <p><a href="/golf-pairings/social-golfer-problem/">How good can a rotation be?</a> · <a href="/golf-pairings/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>
