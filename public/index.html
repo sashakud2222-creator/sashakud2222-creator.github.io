@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pickleball Round Robin Generator – fair rotating partners, free</title>
+<meta name="description" content="Make a fair pickleball round robin in seconds: rotating partners, mixed doubles, fixed teams or singles, any number of players and courts. Fair sit-outs, scores and standings. Free, no sign-up.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FairCourts">
+<meta property="og:title" content="Pickleball Round Robin Generator – fair rotating partners, free">
+<meta property="og:description" content="Make a fair pickleball round robin in seconds: rotating partners, mixed doubles, fixed teams or singles, any number of players and courts. Fair sit-outs, scores and standings. Free, no sign-up.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/og.png">
+<meta name="theme-color" content="#123a5c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+
+<link rel="stylesheet" href="/css/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Pickleball Round Robin Generator","url":"https://sashakud2222-creator.github.io/","applicationCategory":"SportsApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many rounds should a pickleball round robin have?","acceptedAnswer":{"@type":"Answer","text":"Enough for everyone to partner everyone once is the classic target: 7 rounds for 8 players on 2 courts, 11 rounds for 12 players on 3 courts. Most club nights stop at 6 to 9 rounds of 10 to 15 minutes each. The generator shows the full number and an estimated time as you type."}},{"@type":"Question","name":"What happens with an odd number of players?","acceptedAnswer":{"@type":"Answer","text":"Players take turns sitting out. The generator gives everyone the same number of sit-outs (at most one apart) and avoids anyone sitting out two rounds in a row whenever the numbers allow it."}},{"@type":"Question","name":"Do I need an account or an app?","acceptedAnswer":{"@type":"Answer","text":"No. The schedule is made in your browser. Names and scores are saved in this browser only, so you can refresh or come back later on the same device. Nothing is uploaded."}},{"@type":"Question","name":"How are players ranked in a rotating-partner round robin?","acceptedAnswer":{"@type":"Answer","text":"Each player gets credit for every game their side wins. The table ranks by win percentage, then point difference per game, so a player who sat out once is not penalised for playing one game fewer."}},{"@type":"Question","name":"Can I print it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Print gives a clean sheet with every round, court and empty score boxes. For common sizes there are ready-made printable charts that need no setup."}}]}]</script>
+<script type="module" src="/js/app.js"></script>
+<script src="/js/site.js" defer></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/" aria-label="FairCourts home"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 5v22M2 16h28" stroke="currentColor" stroke-width="2"/></svg>FairCourts</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/" aria-current="page">Pickleball</a></li>
+    <li><a href="/mixed-doubles-round-robin/">Mixed doubles</a></li>
+    <li><a href="/padel-americano/">Padel Americano</a></li>
+    <li><a href="/charts/">Printable charts</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="lead"><h1>Pickleball round robin generator</h1>
+<p>Type your players and courts. You get a rotation where people play with as many different partners as possible, sit-outs are shared evenly, and you can see exactly how fair it is before the first serve.</p></div>
+<form id="rr-form" class="gen no-print" data-format="rotating" novalidate>
+  <fieldset class="segs"><legend>Format</legend>
+    <label class="seg"><input type="radio" name="format" value="rotating" checked><span>Rotating partners</span></label><label class="seg"><input type="radio" name="format" value="mixed"><span>Mixed doubles</span></label><label class="seg"><input type="radio" name="format" value="fixed"><span>Fixed teams</span></label><label class="seg"><input type="radio" name="format" value="singles"><span>Singles</span></label>
+  </fieldset>
+  <div class="grid">
+    <div class="field only-not-mixed"><label for="names" id="names-label">Player names, one per line</label>
+      <textarea id="names" name="names" rows="6" autocomplete="off" spellcheck="false" placeholder="Optional. Leave empty to use numbers."></textarea></div>
+    <div class="field only-not-mixed narrow"><label for="count" id="count-label">or number of players</label>
+      <input id="count" name="count" type="number" inputmode="numeric" min="2" max="64" value="8"></div>
+    <div class="field only-mixed"><label for="men">Men, one per line</label>
+      <textarea id="men" name="men" rows="5" autocomplete="off" spellcheck="false" placeholder="Optional"></textarea>
+      <label for="menCount" class="sub">or number of men</label><input id="menCount" name="menCount" type="number" inputmode="numeric" min="0" max="32" value="4"></div>
+    <div class="field only-mixed"><label for="women">Women, one per line</label>
+      <textarea id="women" name="women" rows="5" autocomplete="off" spellcheck="false" placeholder="Optional"></textarea>
+      <label for="womenCount" class="sub">or number of women</label><input id="womenCount" name="womenCount" type="number" inputmode="numeric" min="0" max="32" value="4"></div>
+  </div>
+  <div class="row">
+    <div class="field narrow"><label for="courts">Courts</label><input id="courts" name="courts" type="number" inputmode="numeric" min="1" max="16" value="2"></div>
+    <div class="field narrow"><label for="rounds">Rounds</label><input id="rounds" name="rounds" type="number" inputmode="numeric" min="1" max="60" value="7"></div>
+    <div class="field narrow"><label for="minutes">Minutes a game</label><input id="minutes" name="minutes" type="number" inputmode="numeric" min="1" max="90" value="12"></div>
+    <div class="field"><label for="scoring">Rank by</label><select id="scoring" name="scoring">
+      <option value="wins" selected>Games won</option>
+      <option value="points">Total points (Americano)</option></select></div>
+  </div>
+  <p id="rr-hint" class="hint" aria-live="polite"></p>
+  <p id="rr-msg" class="error" role="alert"></p>
+  <button type="submit" class="go">Make the schedule</button>
+  <noscript><p class="error">The generator needs JavaScript. The <a href="/charts/">printable charts</a> work without it.</p></noscript>
+</form>
+<section id="rr-out" class="out" aria-live="polite" hidden></section>
+<section class="prose no-print"><h2>Ready-made printable charts</h2><p>No time to type names? Print a numbered chart, hand out numbers, play.</p><ul class="chips"><li><a href="/charts/4-players-1-court/">4 players, 1 court</a></li><li><a href="/charts/5-players-1-court/">5 players, 1 court</a></li><li><a href="/charts/6-players-1-court/">6 players, 1 court</a></li><li><a href="/charts/7-players-1-court/">7 players, 1 court</a></li><li><a href="/charts/8-players-2-courts/">8 players, 2 courts</a></li><li><a href="/charts/9-players-2-courts/">9 players, 2 courts</a></li><li><a href="/charts/10-players-2-courts/">10 players, 2 courts</a></li><li><a href="/charts/11-players-2-courts/">11 players, 2 courts</a></li><li><a href="/charts/12-players-3-courts/">12 players, 3 courts</a></li><li><a href="/charts/13-players-3-courts/">13 players, 3 courts</a></li><li><a href="/charts/14-players-3-courts/">14 players, 3 courts</a></li><li><a href="/charts/15-players-3-courts/">15 players, 3 courts</a></li><li><a href="/charts/16-players-4-courts/">16 players, 4 courts</a></li></ul><p><a href="/charts/">All charts, including fewer courts →</a></p></section>
+<section class="prose no-print"><h2>How to run the session</h2>
+<ol><li>Give each player a number or type their names. Set how many courts you have.</li>
+<li>Keep the suggested number of rounds or lower it to fit your court time. The estimate updates as you type.</li>
+<li>Print the schedule or keep it open on your phone. Call out each round; players go to the court shown.</li>
+<li>Enter scores as games finish. The standings update straight away.</li></ol>
+<p>Four formats are covered: <strong>rotating partners</strong> (the usual social mixer), <strong>mixed doubles</strong> (every team has one man and one woman), <strong>fixed teams</strong> (pairs stay together and meet every other pair) and <strong>singles</strong>. The same page works for tennis, badminton, table tennis and padel.</p></section>
+<section class="prose faq no-print"><h2>Questions organisers ask</h2><h3>How many rounds should a pickleball round robin have?</h3><p>Enough for everyone to partner everyone once is the classic target: 7 rounds for 8 players on 2 courts, 11 rounds for 12 players on 3 courts. Most club nights stop at 6 to 9 rounds of 10 to 15 minutes each. The generator shows the full number and an estimated time as you type.</p><h3>What happens with an odd number of players?</h3><p>Players take turns sitting out. The generator gives everyone the same number of sit-outs (at most one apart) and avoids anyone sitting out two rounds in a row whenever the numbers allow it.</p><h3>Do I need an account or an app?</h3><p>No. The schedule is made in your browser. Names and scores are saved in this browser only, so you can refresh or come back later on the same device. Nothing is uploaded.</p><h3>How are players ranked in a rotating-partner round robin?</h3><p>Each player gets credit for every game their side wins. The table ranks by win percentage, then point difference per game, so a player who sat out once is not penalised for playing one game fewer.</p><h3>Can I print it?</h3><p>Yes. Print gives a clean sheet with every round, court and empty score boxes. For common sizes there are ready-made printable charts that need no setup.</p></section>
+</main>
+<footer class="foot no-print"><div class="wrap">
+  <p>FairCourts makes fair round-robin rotations for social pickleball, padel, tennis and badminton. Free, no account. Your names and scores stay in your browser.</p>
+  <p><a href="/how-it-works/">How the rotation works</a> · <a href="/privacy/">Privacy</a> · <a href="/charts/">All printable charts</a></p>
+</div></footer>
+</body>
+</html>
