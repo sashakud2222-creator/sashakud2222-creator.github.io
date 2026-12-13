@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-base="/gallery-wall">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:">
+<title>Picture Hanging Height Calculator – Nail Height from Floor</title>
+<meta name="description" content="Work out how high to put the nail for a picture: centre at 57 or 60 in, or a set space above a sofa or bed. Allows for the hanger drop. Inches and cm.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/gallery-wall/picture-hanging-height/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nailmark">
+<meta property="og:title" content="Picture Hanging Height Calculator – Nail Height from Floor">
+<meta property="og:description" content="Work out how high to put the nail for a picture: centre at 57 or 60 in, or a set space above a sofa or bed. Allows for the hanger drop. Inches and cm.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/gallery-wall/picture-hanging-height/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/gallery-wall/og.png">
+<meta name="theme-color" content="#4a2545">
+<link rel="icon" href="/gallery-wall/favicon.svg" type="image/svg+xml">
+
+
+<link rel="stylesheet" href="/gallery-wall/css/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"Nailmark picture hanging height calculator","url":"https://sashakud2222-creator.github.io/gallery-wall/picture-hanging-height/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How high should you hang a picture?","acceptedAnswer":{"@type":"Answer","text":"A common rule, used by many galleries, puts the centre of the picture 57 in (145 cm) above the floor, about average eye level. Some people prefer 60 in (152 cm), especially with high ceilings. Treat a group of frames as one picture and centre the whole group."}},{"@type":"Question","name":"How high above a couch should a picture go?","acceptedAnswer":{"@type":"Answer","text":"Leave about 6 to 10 in (15 to 25 cm) between the top of the sofa back and the bottom of the frame. Closer than that and heads touch the frame; much higher and the picture no longer belongs to the sofa."}},{"@type":"Question","name":"Does the 57 in rule change with a 9 ft ceiling?","acceptedAnswer":{"@type":"Answer","text":"The rule is about the viewer’s eye, not the ceiling, so 57 in still works. On tall walls, many people move up to 60 in or make the arrangement larger rather than hanging it higher."}},{"@type":"Question","name":"How high to hang pictures above a bed?","acceptedAnswer":{"@type":"Answer","text":"Treat the headboard like a sofa back: 6 to 10 in above the headboard, or above the mattress top if there is no headboard and you will not hit the frame when you sit up."}}]}]</script>
+<script type="module" src="/gallery-wall/js/app.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/gallery-wall/" aria-label="Nailmark home" translate="no"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><rect x="5" y="9" width="22" height="18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 9l7-5 7 5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="4" r="2.4" fill="#e0b85a"/></svg>Nailmark</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/gallery-wall/">Planner</a></li>
+    <li><a href="/gallery-wall/picture-hanging-height/" aria-current="page">Hanging height</a></li>
+    <li><a href="/gallery-wall/gallery-wall-layouts/">Layouts</a></li>
+    <li><a href="/gallery-wall/how-to-hang-a-gallery-wall/">How to hang</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="lead"><h1>Picture hanging height calculator</h1>
+<p>Find the height of the nail, not just the picture. Enter the frame height and how far below the top edge the hanger sits.</p></div>
+<div class="tool tool-small">
+<form class="tool-form" id="height" data-tool="height" novalidate>
+<fieldset class="seg "><legend>Units</legend><div><label><input type="radio" name="unit" value="in" checked><span>Inches</span></label><label><input type="radio" name="unit" value="cm"><span>Centimetres</span></label></div></fieldset>
+<div class="f">
+  <label for="f-h">Frame height <span class="u" data-u>in</span></label>
+  <input id="f-h" name="h" value="20" inputmode="decimal" autocomplete="off" spellcheck="false" data-len aria-describedby="h-h e-h">
+  <p class="hint" id="h-h">Top edge to bottom edge, outside the frame.</p>
+  <p class="err" id="e-h" hidden></p>
+</div>
+<div class="f">
+  <label for="f-drop">Hanger drop <span class="u" data-u>in</span></label>
+  <input id="f-drop" name="drop" value="3" inputmode="decimal" autocomplete="off" spellcheck="false" data-len aria-describedby="h-drop e-drop">
+  <p class="hint" id="h-drop">Top edge down to the taut wire, the sawtooth teeth or the top of the D-rings.</p>
+  <p class="err" id="e-drop" hidden></p>
+</div>
+<fieldset class="seg "><legend>Place it</legend><div><label><input type="radio" name="anchor" value="eye" checked><span>Centre at eye level</span></label><label><input type="radio" name="anchor" value="furniture"><span>Above furniture</span></label></div></fieldset>
+<div class="f only-eye">
+  <label for="f-eye">Centre height <span class="u" data-u>in</span></label>
+  <input id="f-eye" name="eye" value="57" inputmode="decimal" autocomplete="off" spellcheck="false" data-len aria-describedby="h-eye e-eye">
+  <p class="hint" id="h-eye">57 in (145 cm) is the usual gallery rule; 60 in (152 cm) also works.</p>
+  <p class="err" id="e-eye" hidden></p>
+</div>
+<div class="pair only-furniture" hidden><div class="f">
+  <label for="f-furnH">Furniture height <span class="u" data-u>in</span></label>
+  <input id="f-furnH" name="furnH" value="34" inputmode="decimal" autocomplete="off" spellcheck="false" data-len aria-describedby="h-furnH e-furnH">
+  <p class="hint" id="h-furnH">Floor to the top of the sofa back or headboard.</p>
+  <p class="err" id="e-furnH" hidden></p>
+</div><div class="f">
+  <label for="f-above">Space above it <span class="u" data-u>in</span></label>
+  <input id="f-above" name="above" value="8" inputmode="decimal" autocomplete="off" spellcheck="false" data-len aria-describedby="h-above e-above">
+  <p class="hint" id="h-above">6 to 10 in is usual.</p>
+  <p class="err" id="e-above" hidden></p>
+</div></div>
+</form>
+<section class="out" aria-labelledby="hout-h"><h2 id="hout-h">Nail height</h2>
+<p class="invalid" id="invalid" role="status" hidden>Fix the highlighted field to see the nail height.</p>
+<div id="result"><p class="big" id="hnail">64 in (162.6 cm)</p><p class="note">above the floor</p>
+<dl class="facts" id="hfacts"><div><dt>Top edge of the frame</dt><dd>67 in (170.2 cm)</dd></div><div><dt>Bottom edge</dt><dd>47 in (119.4 cm)</dd></div></dl></div>
+<p>Hanging several frames? The <a href="/gallery-wall/">gallery wall planner</a> does this for every frame at once and adds the horizontal positions.</p>
+</section></div>
+<section class="prose"><h2>The formula</h2>
+<p><strong>Nail height = centre height + half the frame height − drop.</strong> For a 16 × 20 in frame with the wire 3 in below the top, centred at 57 in: 57 + 10 − 3 = 64 in. In centimetres, a 50 cm tall frame with an 8 cm drop centred at 145 cm: 145 + 25 − 8 = 162 cm.</p>
+<p>Above furniture the bottom edge is fixed instead: <strong>nail height = furniture height + space above + frame height − drop</strong>. A 24 in tall print with a 2 in drop above a 34 in sofa with 8 in of space: 34 + 8 + 24 − 2 = 64 in.</p>
+<h2>Why 57 inches?</h2>
+<p>57 in (about 145 cm) is close to the average adult eye height, so the middle of the picture is where people look without tilting their heads. Museums and galleries often hang at 57 to 60 in, and using one centre height for every room makes a house look consistent. Shorter households or rooms where people mostly sit, such as dining rooms, can go a little lower.</p>
+<h2>Measuring the drop</h2>
+<ul><li><strong>Wire:</strong> pull the middle of the wire up towards the top of the frame until it is tight, then measure from the top edge to the wire. Measuring the slack wire gives a nail that is too low.</li>
+<li><strong>Sawtooth:</strong> measure from the top edge to the teeth, usually less than 1 in.</li>
+<li><strong>D-rings:</strong> pull the rings up and measure to the top inside of a ring. Measure the ring spacing too; the <a href="/gallery-wall/">planner</a> places both nails.</li></ul>
+<h2>Stairs and hallways</h2>
+<p>In a hallway, use the same 57 to 60 in centre as the rest of the house. On stairs, measure the centre height from the stair below each frame rather than from the bottom floor, so each picture keeps the same height above the steps as you climb. The planner does not lay out stair walls yet.</p></section>
+<section class="prose faq"><h2>Questions</h2><h3>How high should you hang a picture?</h3><p>A common rule, used by many galleries, puts the centre of the picture 57 in (145 cm) above the floor, about average eye level. Some people prefer 60 in (152 cm), especially with high ceilings. Treat a group of frames as one picture and centre the whole group.</p><h3>How high above a couch should a picture go?</h3><p>Leave about 6 to 10 in (15 to 25 cm) between the top of the sofa back and the bottom of the frame. Closer than that and heads touch the frame; much higher and the picture no longer belongs to the sofa.</p><h3>Does the 57 in rule change with a 9 ft ceiling?</h3><p>The rule is about the viewer’s eye, not the ceiling, so 57 in still works. On tall walls, many people move up to 60 in or make the arrangement larger rather than hanging it higher.</p><h3>How high to hang pictures above a bed?</h3><p>Treat the headboard like a sofa back: 6 to 10 in above the headboard, or above the mattress top if there is no headboard and you will not hit the frame when you sit up.</p></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>Nailmark plans gallery walls down to the nail: exact nail positions, printable full-size templates, inches and centimetres. Free, no account. Everything is calculated in your browser.</p>
+  <p><a href="/gallery-wall/how-to-hang-a-gallery-wall/">How to hang a gallery wall</a> · <a href="/gallery-wall/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>

@@ -20,7 +20,7 @@ jobs:
       - name: Check pages
         env:
           HOST: https://sashakud2222-creator.github.io
-          MOUNTS: / /stickplan/ /foldslip/ /stitchsum/ /golf-pairings/ /fabtemplates/ /board-and-batten/ /cribbage-board/
+          MOUNTS: / /stickplan/ /foldslip/ /stitchsum/ /golf-pairings/ /fabtemplates/ /board-and-batten/ /cribbage-board/ /gallery-wall/
           VERIFY: /google6ec181b1b9649a8a.html
         run: |
           fail=0
