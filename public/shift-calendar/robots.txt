@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sashakud2222-creator.github.io/shift-calendar/sitemap.xml
