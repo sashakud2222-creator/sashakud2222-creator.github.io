@@ -21,7 +21,7 @@ jobs:
       - name: Check sitemaps and links
         env:
           HOST: https://sashakud2222-creator.github.io
-          MOUNTS: / /stickplan/ /foldslip/ /stitchsum/ /golf-pairings/ /fabtemplates/ /board-and-batten/
+          MOUNTS: / /stickplan/ /foldslip/ /stitchsum/ /golf-pairings/ /fabtemplates/ /board-and-batten/ /cribbage-board/
         run: |
           node --input-type=module <<'EOF'
           import { appendFileSync } from 'node:fs';
