@@ -251,11 +251,14 @@ ${GC ? '<li>We count page views and button use (for example "schedule made") wit
 });
 
 // ---- 404, sitemap, robots
-writeFileSync('public/404.html', based(layout({ path: '/404', title: 'Page not found – FairCourts', desc: 'This page does not exist.', body: `<div class="lead"><h1>Page not found</h1><p>Try the <a href="/">round robin generator</a> or the <a href="/charts/">printable charts</a>.</p></div>` }).replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n')));
+// Orchestrator: add a product only once it is live (mount = deploy/stage.py SITES value).
+const LIVE = [['stickplan', 'StickPlan', 'cut list optimizer for lumber'], ['foldslip', 'Foldslip', 'Secret Santa name draw'], ['stitchsum', 'Stitchsum', 'knitting and crochet calculators'], ['golf-pairings', 'Tee Ledger', 'golf trip pairings'], ['fabtemplates', 'FabTemplates', 'tube coping templates'], ['board-and-batten', 'BattenPlan', 'board and batten layout'], ['cribbage-board', 'CribJig', 'cribbage board drilling template'], ['gallery-wall', 'Nailmark', 'gallery wall nail positions'], ['shift-calendar', 'ShiftWall', 'rotating shift calendar']];
+const LIVE_MOUNTS = LIVE.map(([m]) => m);
+// GitHub Pages serves this root 404 for every missing path on the host, so it lists every product.
+const others = BASE ? '' : `<h2>Other free tools on this site</h2><ul>${LIVE.map(([m, n, d]) => `<li><a href="/${m}/">${n}</a> – ${d}</li>`).join('')}</ul>`;
+writeFileSync('public/404.html', based(layout({ path: '/404', title: 'Page not found – FairCourts', desc: 'This page does not exist.', body: `<div class="lead"><h1>Page not found</h1><p>Try the <a href="/">round robin generator</a> or the <a href="/charts/">printable charts</a>.</p>${others}</div>` }).replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n')));
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 // Crawlers read robots.txt only at the host root, so it also points at a sitemap index of every live product.
-// Orchestrator: add a mount only once that product is live (same names as deploy/stage.py SITES).
-const LIVE_MOUNTS = ['stickplan', 'foldslip', 'stitchsum', 'golf-pairings', 'fabtemplates', 'board-and-batten', 'cribbage-board', 'gallery-wall', 'shift-calendar'];
 const sitemaps = [`${SITE}/sitemap.xml`, ...(BASE ? [] : LIVE_MOUNTS.map(m => `${SITE}/${m}/sitemap.xml`))];
 writeFileSync('public/sitemap-index.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemaps.map(u => `  <sitemap><loc>${u}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-index.xml\n`);
