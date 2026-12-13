@@ -1,5 +1,10 @@
-# Free uptime check: fails (and GitHub emails the repo owner) if a key page is not HTTP 200.
-# Note: GitHub disables scheduled workflows in public repos after 60 days without repository activity.
+# Free uptime check every 30 min for every live product on the shared GitHub Pages host.
+# Fails if a URL is not HTTP 200 (after one retry), a home page lacks its exact canonical,
+# a sitemap is not a sitemap, or robots.txt / the Google verification file are missing.
+# A failed scheduled run makes GitHub notify (email by default) the user who last changed this
+# workflow's cron line; check github.com/settings/notifications -> Actions -> "Only notify for failed workflows".
+# Public repo => Actions minutes are free. GitHub disables schedules after 60 days without repo activity.
+# Orchestrator: add a mount to MOUNTS only after that product is live ("/" = FairCourts at the root).
 name: uptime
 on:
   schedule:
@@ -10,16 +15,29 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check pages
         env:
-          SITE_URL: https://sashakud2222-creator.github.io
-          PATHS: /charts/ /padel-americano/ /charts/8-players-2-courts/
+          HOST: https://sashakud2222-creator.github.io
+          MOUNTS: / /stickplan/ /foldslip/ /stitchsum/ /golf-pairings/ /fabtemplates/ /board-and-batten/
+          VERIFY: /google6ec181b1b9649a8a.html
         run: |
           fail=0
-          for p in / /sitemap.xml /robots.txt $PATHS; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL$p")
-            echo "$code $SITE_URL$p"
-            [ "$code" = "200" ] || fail=1
+          get() { # url -> body in /tmp/body, status in $code; one retry after 20 s
+            code=$(curl -sL -o /tmp/body -w '%{http_code}' --max-time 20 "$1")
+            [ "$code" = 200 ] || { sleep 20; code=$(curl -sL -o /tmp/body -w '%{http_code}' --max-time 20 "$1"); }
+          }
+          check() { # url, grep pattern that must be in the body
+            get "$1"
+            if [ "$code" = 200 ] && grep -qF -- "$2" /tmp/body; then echo "ok   $code $1"
+            else echo "FAIL $code $1 (expected: $2)"; echo "::error::$code $1 missing $2"; fail=1; fi
+          }
+          for m in $MOUNTS; do
+            check "$HOST$m" "<link rel=\"canonical\" href=\"$HOST$m\">"
+            check "${HOST}${m}sitemap.xml" "<urlset"
           done
+          check "$HOST/robots.txt" "Sitemap: $HOST/sitemap.xml"
+          check "$HOST/sitemap-index.xml" "<sitemapindex"
+          check "$HOST$VERIFY" "google-site-verification: ${VERIFY#/}"
           exit $fail

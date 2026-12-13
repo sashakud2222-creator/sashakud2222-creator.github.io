@@ -1,0 +1,66 @@
+# Weekly link + sitemap check for every live product (free on a public repo, no secrets, writes nothing back).
+# For each product sitemap: every URL must be 200, have its own canonical and no noindex;
+# every same-host href/src on those pages must resolve. Result goes to the job summary;
+# the job fails (GitHub notifies like the uptime workflow) if anything is broken.
+# Orchestrator: keep MOUNTS identical to uptime.yml.
+name: linkcheck
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Check sitemaps and links
+        env:
+          HOST: https://sashakud2222-creator.github.io
+          MOUNTS: / /stickplan/ /foldslip/ /stitchsum/ /golf-pairings/ /fabtemplates/ /board-and-batten/
+        run: |
+          node --input-type=module <<'EOF'
+          import { appendFileSync } from 'node:fs';
+          const HOST = process.env.HOST, MOUNTS = process.env.MOUNTS.trim().split(/\s+/);
+          const get = async (url, tries = 2) => {
+            for (let i = 1; ; i++) {
+              try { const r = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(20000) }); return { status: r.status, text: await r.text() }; }
+              catch (e) { if (i >= tries) return { status: 0, text: String(e) }; await new Promise(r => setTimeout(r, 5000)); }
+            }
+          };
+          const attr = (html, re) => (html.match(re) || [])[1];
+          const problems = [], rows = [], links = new Map(); // link -> first page that uses it
+          for (const m of MOUNTS) {
+            const sm = await get(HOST + m + 'sitemap.xml');
+            const locs = [...sm.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x => x[1].trim());
+            if (sm.status !== 200 || !locs.length) problems.push(`${HOST}${m}sitemap.xml: status ${sm.status}, ${locs.length} URLs`);
+            let ok = 0;
+            for (const loc of locs) {
+              const p = await get(loc), bad = [];
+              if (p.status !== 200) bad.push('status ' + p.status);
+              else {
+                if (attr(p.text, /<link rel="canonical" href="([^"]+)"/) !== loc) bad.push('canonical ' + (attr(p.text, /<link rel="canonical" href="([^"]+)"/) || 'missing'));
+                if (/<meta name="robots" content="[^"]*noindex/.test(p.text)) bad.push('noindex');
+                for (const [, h] of p.text.matchAll(/(?:href|src)="([^"#]+)/g)) {
+                  const u = new URL(h.replace(/&amp;/g, '&'), loc);
+                  if (u.origin === HOST && !locs.includes(u.href) && !links.has(u.href)) links.set(u.href, loc);
+                }
+              }
+              bad.length ? problems.push(`${loc}: ${bad.join(', ')}`) : ok++;
+            }
+            rows.push(`| ${m} | ${sm.status} | ${locs.length} | ${ok} |`);
+          }
+          const all = [...links];
+          for (let i = 0; i < all.length; i += 6) await Promise.all(all.slice(i, i + 6).map(async ([u, from]) => {
+            const r = await get(u); if (r.status !== 200) problems.push(`${u}: status ${r.status} (linked from ${from})`);
+          }));
+          const md = [`## Link and sitemap check ${new Date().toISOString()}`, '', '| Product | Sitemap status | URLs | URLs OK |', '|---|---|---|---|', ...rows, '',
+            `Other same-host links checked: ${all.length}`, '', problems.length ? `### ${problems.length} problem(s)\n\n` + problems.map(p => '- ' + p).join('\n') : 'No problems found.', ''].join('\n');
+          console.log(md);
+          if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, md);
+          process.exit(problems.length ? 1 : 0);
+          EOF
