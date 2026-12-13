@@ -252,5 +252,10 @@ ${GC ? '<li>We count page views and button use (for example "schedule made") wit
 // ---- 404, sitemap, robots
 writeFileSync('public/404.html', based(layout({ path: '/404', title: 'Page not found – FairCourts', desc: 'This page does not exist.', body: `<div class="lead"><h1>Page not found</h1><p>Try the <a href="/">round robin generator</a> or the <a href="/charts/">printable charts</a>.</p></div>` }).replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n')));
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// Crawlers read robots.txt only at the host root, so it also points at a sitemap index of every live product.
+// Orchestrator: add a mount only once that product is live (same names as deploy/stage.py SITES).
+const LIVE_MOUNTS = ['stickplan', 'foldslip', 'stitchsum', 'golf-pairings', 'fabtemplates'];
+const sitemaps = [`${SITE}/sitemap.xml`, ...(BASE ? [] : LIVE_MOUNTS.map(m => `${SITE}/${m}/sitemap.xml`))];
+writeFileSync('public/sitemap-index.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemaps.map(u => `  <sitemap><loc>${u}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
+writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-index.xml\n`);
 console.log(`Built ${pages.length} pages for ${SITE}${GC ? ' with GoatCounter' : ''}`);

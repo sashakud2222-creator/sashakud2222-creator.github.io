@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sashakud2222-creator.github.io/sitemap.xml
+Sitemap: https://sashakud2222-creator.github.io/sitemap-index.xml
