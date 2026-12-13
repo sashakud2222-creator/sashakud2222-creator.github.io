@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en" data-base="/board-and-batten">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:">
+<title>Board and Batten Calculator with Windows and Doors</title>
+<meta name="description" content="Free board and batten layout calculator. Even gaps corner to corner, windows, doors and outlets drawn to scale, batten marks in inches and mm, and the boards to buy.">
+<link rel="canonical" href="https://sashakud2222-creator.github.io/board-and-batten/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BattenPlan">
+<meta property="og:title" content="Board and Batten Calculator with Windows and Doors">
+<meta property="og:description" content="Free board and batten layout calculator. Even gaps corner to corner, windows, doors and outlets drawn to scale, batten marks in inches and mm, and the boards to buy.">
+<meta property="og:url" content="https://sashakud2222-creator.github.io/board-and-batten/">
+<meta property="og:image" content="https://sashakud2222-creator.github.io/board-and-batten/og.png">
+<meta name="theme-color" content="#24384b">
+<link rel="icon" href="/board-and-batten/favicon.svg" type="image/svg+xml">
+
+
+<link rel="stylesheet" href="/board-and-batten/css/site.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"BattenPlan board and batten calculator","url":"https://sashakud2222-creator.github.io/board-and-batten/","applicationCategory":"DesignApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How far apart should board and batten be?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed rule. On interior walls many people choose clear gaps somewhere between 12 and 24 inches. Smaller gaps look busier and need more boards. Pick a target and the calculator adjusts it so every gap on the wall is exactly the same."}},{"@type":"Question","name":"Is the gap measured between boards or center to center?","acceptedAnswer":{"@type":"Answer","text":"The target gap is the clear space between two battens. The marking table gives the left edge, the center and the right edge of every batten, measured from the left corner, so you can mark whichever you prefer."}},{"@type":"Question","name":"What happens where a batten meets a window or door?","acceptedAnswer":{"@type":"Answer","text":"The spacing runs across the whole wall as if the opening were not there, so the rhythm continues above and below it. Battens that cross an opening are cut into a piece below and a piece above. If a batten only partly overlaps the casing you get a warning, and you can change the gap or count to clear it."}},{"@type":"Question","name":"Can I plan a whole room?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add each wall with its own width, height and openings. The style, batten size and target gap are shared, so every wall gets the same look, and the shopping list totals the boards for all walls."}},{"@type":"Question","name":"Does it work in metric?","acceptedAnswer":{"@type":"Answer","text":"Yes. Switch the units to millimeters. The marking table always shows both inches (to the nearest 1/16) and millimeters."}}]}]</script>
+<script type="module" src="/board-and-batten/js/app.js"></script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/board-and-batten/" aria-label="BattenPlan home" translate="no"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28"><rect x="1" y="1" width="26" height="26" rx="2" fill="#f4efe4"/><path d="M1 5h26M7 5v22M14 5v22M21 5v22" stroke="#24384b" stroke-width="2.5"/></svg>BattenPlan</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/board-and-batten/" aria-current="page">Board and batten</a></li>
+    <li><a href="/board-and-batten/wainscoting-calculator/">Wainscoting</a></li>
+    <li><a href="/board-and-batten/square-grid-wall/">Grid wall</a></li>
+    <li><a href="/board-and-batten/board-and-batten-spacing/">Spacing</a></li>
+  </ul></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="lead"><h1>Board and batten calculator</h1>
+<p>Enter the wall, its windows, doors and outlets, and the batten size. You get equal gaps from corner to corner, a scaled drawing, the mark for every batten and the boards to buy.</p></div>
+<div class="tool">
+<form class="plan" id="plan" data-preset="vertical" novalidate>
+<fieldset class="seg"><legend>Units</legend><div><label><input type="radio" name="unit" value="in" checked><span>Inches</span></label><label><input type="radio" name="unit" value="mm"><span>Millimeters</span></label></div></fieldset>
+<section class="grp" aria-labelledby="g-wall"><h2 id="g-wall">Wall</h2>
+<div class="walls"><div class="f"><label for="f-wall">Wall to edit</label><select id="f-wall" name="wall"><option value="0">Wall 1</option></select></div>
+<button type="button" class="alt" id="addwall">Add a wall</button><button type="button" class="alt" id="delwall" hidden>Remove this wall</button></div>
+<div class="pair"><div class="f">
+  <label for="f-width">Wall width <span class="u">in</span></label>
+  <input id="f-width" name="width" value="144" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-width e-width">
+  <p class="hint" id="h-width">Corner to corner, at the height of the battens.</p>
+  <p class="err" id="e-width" hidden></p>
+</div><div class="f">
+  <label for="f-height">Wall height <span class="u">in</span></label>
+  <input id="f-height" name="height" value="96" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-height e-height">
+  <p class="hint" id="h-height">Floor to ceiling.</p>
+  <p class="err" id="e-height" hidden></p>
+</div></div>
+<h3>Windows, doors and outlets</h3>
+<div id="openings"><fieldset class="opening" data-i="0"><legend>Window 1</legend>
+<div class="ofields"><div class="f"><label for="f-o0-x">From left corner <span class="u">in</span></label>
+<input id="f-o0-x" name="o0-x" data-o="x" value="52" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-o0-x e-o0-x">
+<p class="hint" id="h-o0-x">To the outside edge of the casing.</p><p class="err" id="e-o0-x" hidden></p></div><div class="f"><label for="f-o0-w">Width <span class="u">in</span></label>
+<input id="f-o0-w" name="o0-w" data-o="w" value="40" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-o0-w e-o0-w">
+<p class="hint" id="h-o0-w">Outside of the casing or cover plate.</p><p class="err" id="e-o0-w" hidden></p></div><div class="f"><label for="f-o0-y">Bottom from floor <span class="u">in</span></label>
+<input id="f-o0-y" name="o0-y" data-o="y" value="34" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-o0-y e-o0-y">
+<p class="hint" id="h-o0-y">Sill or bottom of the casing. 0 for a door.</p><p class="err" id="e-o0-y" hidden></p></div><div class="f"><label for="f-o0-h">Height <span class="u">in</span></label>
+<input id="f-o0-h" name="o0-h" data-o="h" value="52" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-o0-h e-o0-h">
+<p class="hint" id="h-o0-h">Outside of the casing or cover plate.</p><p class="err" id="e-o0-h" hidden></p></div></div>
+<button type="button" class="alt small" data-remove="0">Remove window 1</button></fieldset></div>
+<p class="empty" id="noopen" hidden>No openings on this wall.</p>
+<div class="adds"><button type="button" class="alt" data-add="window">Add window</button><button type="button" class="alt" data-add="door">Add door</button><button type="button" class="alt" data-add="outlet">Add outlet</button></div>
+</section>
+<section class="grp" aria-labelledby="g-style"><h2 id="g-style">Style</h2>
+<fieldset class="seg"><legend>Layout</legend><div><label><input type="radio" name="style" value="vertical" checked><span>Full-height battens</span></label><label><input type="radio" name="style" value="wainscot"><span>Wainscot (half wall)</span></label><label><input type="radio" name="style" value="grid"><span>Grid of boxes</span></label></div></fieldset>
+<div class="f" data-show="style=wainscot">
+  <label for="f-top">Wainscot height <span class="u">in</span></label>
+  <input id="f-top" name="top" value="36" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-top e-top">
+  <p class="hint" id="h-top">Floor to the top of the top rail.</p>
+  <p class="err" id="e-top" hidden></p>
+</div>
+<div class="f">
+  <label for="f-rail">Top rail width <span class="u">in</span></label>
+  <input id="f-rail" name="rail" value="3 1/2" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-rail e-rail">
+  <p class="hint" id="h-rail">Face width of the flat board across the top. 0 for none.</p>
+  <p class="err" id="e-rail" hidden></p>
+</div>
+<div class="f"><label for="f-bottom">Bottom board</label><select id="f-bottom" name="bottom"><option value="keep" selected>Keep the existing baseboard</option><option value="new">New bottom rail (add to shopping list)</option><option value="none">None: battens run to the floor</option></select><p class="err" id="e-bottom" hidden></p></div>
+<div class="f" data-show="bottom!=none">
+  <label for="f-base">Bottom board height <span class="u">in</span></label>
+  <input id="f-base" name="base" value="4" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-base e-base">
+  <p class="hint" id="h-base">Battens stand on top of it.</p>
+  <p class="err" id="e-base" hidden></p>
+</div>
+<div class="f" data-show="style=grid"><label for="f-rows">Grid rows</label><select id="f-rows" name="rows" aria-describedby="h-rows"><option value="auto" selected>Auto: closest to square</option><option value="1">1 row</option><option value="2">2 rows</option><option value="3">3 rows</option><option value="4">4 rows</option><option value="5">5 rows</option><option value="6">6 rows</option><option value="7">7 rows</option><option value="8">8 rows</option><option value="9">9 rows</option><option value="10">10 rows</option><option value="11">11 rows</option><option value="12">12 rows</option></select><p class="hint" id="h-rows">Auto picks the row count that makes the boxes closest to square.</p><p class="err" id="e-rows" hidden></p></div>
+</section>
+<section class="grp" aria-labelledby="g-bat"><h2 id="g-bat">Battens and spacing</h2>
+<div class="pair"><div class="f">
+  <label for="f-batten">Batten width <span class="u">in</span></label>
+  <input id="f-batten" name="batten" value="2 1/2" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-batten e-batten">
+  <p class="hint" id="h-batten">Face width. A 1×3 is 2 1/2 in.</p>
+  <p class="err" id="e-batten" hidden></p>
+</div><div class="f">
+  <label for="f-thick">Batten thickness <span class="u">in</span></label>
+  <input id="f-thick" name="thick" value="3/4" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-thick e-thick">
+  <p class="hint" id="h-thick">For the shopping list.</p>
+  <p class="err" id="e-thick" hidden></p>
+</div></div>
+<fieldset class="seg"><legend>Spacing by</legend><div><label><input type="radio" name="mode" value="gap" checked><span>Target gap</span></label><label><input type="radio" name="mode" value="count"><span>Number of battens</span></label></div></fieldset>
+<div class="f" data-show="mode=gap">
+  <label for="f-gap">Target gap between battens <span class="u">in</span></label>
+  <input id="f-gap" name="gap" value="16" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-gap e-gap">
+  <p class="hint" id="h-gap">Clear space between boards. The tool adjusts it so every gap is equal.</p>
+  <p class="err" id="e-gap" hidden></p>
+</div>
+<div class="f" data-show="mode=count">
+  <label for="f-count">Number of vertical battens</label>
+  <input id="f-count" name="count" value="9" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="h-count e-count">
+  <p class="hint" id="h-count">For this wall, including corner battens.</p>
+  <p class="err" id="e-count" hidden></p>
+</div>
+<fieldset class="seg"><legend>Wall ends</legend><div><label><input type="radio" name="ends" value="corners" checked><span>Battens at both corners</span></label><label><input type="radio" name="ends" value="gaps"><span>Equal gap at each end</span></label></div></fieldset>
+<fieldset class="seg" data-show="mode=gap"><legend>Middle of the wall</legend><div><label><input type="radio" name="center" value="auto" checked><span>Closest to target</span></label><label><input type="radio" name="center" value="batten"><span>Center a batten</span></label><label><input type="radio" name="center" value="gap"><span>Center a gap</span></label></div></fieldset>
+</section>
+<section class="grp" aria-labelledby="g-lum"><h2 id="g-lum">Lumber</h2>
+<div class="pair"><div class="f">
+  <label for="f-stock">Batten board length <span class="u">in</span></label>
+  <input id="f-stock" name="stock" value="96" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-stock e-stock">
+  <p class="hint" id="h-stock">8 ft = 96 in = 2438 mm.</p>
+  <p class="err" id="e-stock" hidden></p>
+</div><div class="f">
+  <label for="f-railStock">Rail board length <span class="u">in</span></label>
+  <input id="f-railStock" name="railStock" value="96" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="h-railStock e-railStock">
+  <p class="hint" id="h-railStock">For top and bottom rails.</p>
+  <p class="err" id="e-railStock" hidden></p>
+</div></div>
+</section>
+<noscript><p class="err">The calculator runs in your browser and needs JavaScript. The example below shows a finished layout.</p></noscript>
+</form>
+<section class="out" id="out" aria-labelledby="out-h">
+<h2 id="out-h" tabindex="-1">Layout <span id="outwall">for wall 1</span></h2>
+<p class="invalid" id="invalid" role="status" hidden>Fix the highlighted field to update the layout.</p>
+<div id="result">
+<dl class="facts" id="facts"><div><dt>Wall</dt><dd>144″ wide × 96″ high</dd></div><div><dt>Vertical battens</dt><dd>9</dd></div><div><dt>Gap between battens</dt><dd>15 3/16″ <span class="s">(385.8 mm)</span></dd></div><div><dt>On-center spacing</dt><dd>17 11/16″ <span class="s">(449.3 mm)</span></dd></div><div><dt>Ends</dt><dd>Battens tight to both corners</dd></div><div><dt>Middle of the wall</dt><dd>A batten is centered</dd></div><div><dt>Full batten length</dt><dd>88 1/2″ <span class="s">(2247.9 mm)</span></dd></div><div><dt>Top rail</dt><dd>bottom edge at 92 1/2″ from the floor</dd></div></dl>
+<div class="draw" id="draw"><svg class="elev" viewBox="-256.03 -256.03 4169.66 3027.27" role="img" aria-label="Elevation of a 144″ by 96″ wall with 9 vertical battens spaced 15 3/16″ apart. Exact positions are in the marking table." font-family="system-ui, sans-serif"><rect x="0" y="0" width="3657.6" height="2438.4" fill="#f7f4ee" stroke="#2c3a47" stroke-width="10.45"/><rect x="0" y="0" width="3657.6" height="2438.4" fill="#dfe5e1"/><rect x="0" y="2336.8" width="3657.6" height="101.6" fill="#e9e3d6" stroke="#7b858c" stroke-width="5.23" stroke-dasharray="20.9"/><rect x="0" y="88.9" width="63.5" height="2247.9" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="449.26" y="88.9" width="63.5" height="2247.9" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="898.52" y="88.9" width="63.5" height="2247.9" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="1347.79" y="1574.8" width="63.5" height="762" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="1347.79" y="88.9" width="63.5" height="165.1" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="1797.05" y="1574.8" width="63.5" height="762" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="1797.05" y="88.9" width="63.5" height="165.1" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="2246.31" y="1574.8" width="63.5" height="762" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="2246.31" y="88.9" width="63.5" height="165.1" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="2695.57" y="88.9" width="63.5" height="2247.9" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="3144.84" y="88.9" width="63.5" height="2247.9" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="3594.1" y="88.9" width="63.5" height="2247.9" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="0" y="0" width="3657.6" height="88.9" fill="#ffffff" stroke="#2c3a47" stroke-width="5.23"/><rect x="1320.8" y="254" width="1016" height="1320.8" fill="#c8dbe8" stroke="#2c3a47" stroke-width="7.84"/><text x="1828.8" y="943.43" font-size="87.09" text-anchor="middle" fill="#2c3a47">Window 1</text><text x="31.75" y="-89.61" font-size="87.09" text-anchor="middle" fill="#2c3a47" font-weight="700">1</text><text x="481.01" y="-89.61" font-size="87.09" text-anchor="middle" fill="#2c3a47" font-weight="700">2</text><text x="930.27" y="-89.61" font-size="87.09" text-anchor="middle" fill="#2c3a47" font-weight="700">3</text><text x="1379.54" y="-89.61" font-size="87.09" text-anchor="middle" fill="#2c3a47" font-weight="700">4</text><text x="1828.8" y="-89.61" font-size="87.09" text-anchor="middle" fill="#2c3a47" font-weight="700">5</text><text x="2278.06" y="-89.61" font-size="87.09" text-anchor="middle" fill="#2c3a47" font-weight="700">6</text><text x="2727.32" y="-89.61" font-size="87.09" text-anchor="middle" fill="#2c3a47" font-weight="700">7</text><text x="3176.59" y="-89.61" font-size="87.09" text-anchor="middle" fill="#2c3a47" font-weight="700">8</text><text x="3625.85" y="-89.61" font-size="87.09" text-anchor="middle" fill="#2c3a47" font-weight="700">9</text><path d="M0 2630.42H3657.6" stroke="#2c3a47" stroke-width="5.23"/><path d="M0 2586.88v87.09" stroke="#2c3a47" stroke-width="5.23"/><path d="M3657.6 2586.88v87.09" stroke="#2c3a47" stroke-width="5.23"/><text x="1828.8" y="2743.64" font-size="87.09" text-anchor="middle" fill="#2c3a47">144″</text><path d="M63.5 2075.54H449.26" stroke="#a5461a" stroke-width="7.84"/><path d="M63.5 2032v87.09" stroke="#a5461a" stroke-width="5.23"/><path d="M449.26 2032v87.09" stroke="#a5461a" stroke-width="5.23"/><text x="256.38" y="2036.35" font-size="87.09" text-anchor="middle" fill="#a5461a" font-weight="700">15 3/16″</text></svg></div>
+<div class="warn" id="warn" role="status"></div>
+<div class="actions"><button type="button" id="print" class="go">Print layout sheet</button><button type="button" id="reset" class="alt">Start over with the example</button></div>
+<div class="table-wrap" id="marks" tabindex="0" role="region" aria-label="Batten marks"><table><caption>Batten marks, measured from the left corner</caption><thead><tr><th scope="col">Batten</th><th scope="col">Left edge</th><th scope="col">Center</th><th scope="col">Right edge</th><th scope="col">Pieces, bottom to top</th></tr></thead><tbody><tr><th scope="row">1</th><td><span class="p">0″</span> <span class="s">0 mm</span></td><td><span class="p">1 1/4″</span> <span class="s">32 mm</span></td><td><span class="p">2 1/2″</span> <span class="s">64 mm</span></td><td>full length</td></tr><tr><th scope="row">2</th><td><span class="p">17 11/16″</span> <span class="s">449 mm</span></td><td><span class="p">18 15/16″</span> <span class="s">481 mm</span></td><td><span class="p">20 3/16″</span> <span class="s">513 mm</span></td><td>full length</td></tr><tr><th scope="row">3</th><td><span class="p">35 3/8″</span> <span class="s">899 mm</span></td><td><span class="p">36 5/8″</span> <span class="s">930 mm</span></td><td><span class="p">37 7/8″</span> <span class="s">962 mm</span></td><td>full length</td></tr><tr><th scope="row">4</th><td><span class="p">53 1/16″</span> <span class="s">1348 mm</span></td><td><span class="p">54 5/16″</span> <span class="s">1380 mm</span></td><td><span class="p">55 9/16″</span> <span class="s">1411 mm</span></td><td>30″ + 6 1/2″</td></tr><tr><th scope="row">5</th><td><span class="p">70 3/4″</span> <span class="s">1797 mm</span></td><td><span class="p">72″</span> <span class="s">1829 mm</span></td><td><span class="p">73 1/4″</span> <span class="s">1861 mm</span></td><td>30″ + 6 1/2″</td></tr><tr><th scope="row">6</th><td><span class="p">88 7/16″</span> <span class="s">2246 mm</span></td><td><span class="p">89 11/16″</span> <span class="s">2278 mm</span></td><td><span class="p">90 15/16″</span> <span class="s">2310 mm</span></td><td>30″ + 6 1/2″</td></tr><tr><th scope="row">7</th><td><span class="p">106 1/8″</span> <span class="s">2696 mm</span></td><td><span class="p">107 3/8″</span> <span class="s">2727 mm</span></td><td><span class="p">108 5/8″</span> <span class="s">2759 mm</span></td><td>full length</td></tr><tr><th scope="row">8</th><td><span class="p">123 13/16″</span> <span class="s">3145 mm</span></td><td><span class="p">125 1/16″</span> <span class="s">3177 mm</span></td><td><span class="p">126 5/16″</span> <span class="s">3208 mm</span></td><td>full length</td></tr><tr><th scope="row">9</th><td><span class="p">141 1/2″</span> <span class="s">3594 mm</span></td><td><span class="p">142 3/4″</span> <span class="s">3626 mm</span></td><td><span class="p">144″</span> <span class="s">3658 mm</span></td><td>full length</td></tr></tbody></table></div>
+<div class="table-wrap" id="grows" tabindex="0" role="region" aria-label="Grid rows"></div>
+<div class="table-wrap" id="cuts" tabindex="0" role="region" aria-label="Cut list"><table><caption>Cut list for this wall</caption><thead><tr><th scope="col">Part</th><th scope="col">Length</th><th scope="col">Qty</th></tr></thead><tbody><tr><td>Vertical batten</td><td><span class="p">88 1/2″</span> <span class="s">2248 mm</span></td><td>6</td></tr><tr><td>Vertical batten</td><td><span class="p">30″</span> <span class="s">762 mm</span></td><td>3</td></tr><tr><td>Vertical batten</td><td><span class="p">6 1/2″</span> <span class="s">165 mm</span></td><td>3</td></tr><tr><td>Top rail</td><td><span class="p">144″</span> <span class="s">3658 mm</span></td><td>1</td></tr></tbody></table></div>
+</div>
+<div class="table-wrap" id="shop" tabindex="0" role="region" aria-label="Boards to buy"><table><caption>Boards to buy for this wall</caption><thead><tr><th scope="col">Material</th><th scope="col">Buy</th><th scope="col">Pieces</th></tr></thead><tbody><tr><td><strong>3/4″ × 2 1/2″</strong> boards, 96″ long (8 ft)<br><span class="s">for vertical battens</span></td>
+<td class="buy">7</td><td>12 pieces<details><summary>Cutting plan</summary><ol><li>Board 1: 88 1/2″ + 6 1/2″</li><li>Board 2: 88 1/2″ + 6 1/2″</li><li>Board 3: 88 1/2″ + 6 1/2″</li><li>Board 4: 88 1/2″</li><li>Board 5: 88 1/2″</li><li>Board 6: 88 1/2″</li><li>Board 7: 30″ + 30″ + 30″</li></ol></details></td></tr><tr><td><strong>3/4″ × 3 1/2″</strong> boards, 96″ long (8 ft)<br><span class="s">for top rail</span></td>
+<td class="buy">2</td><td>1 piece, 1 joint where a part is longer than a board<details><summary>Cutting plan</summary><ol><li>Board 1: 96″</li><li>Board 2: 48″</li></ol></details></td></tr></tbody></table></div>
+<p class="note" id="shopnote">Counts allow 1/8 in for each saw cut. Parts longer than a board are joined from two boards. Buy a spare or two for bad ends and mistakes.</p>
+</section>
+</div>
+<section class="prose"><h2>How to use it</h2>
+<ol><li>Measure the wall width at the height where the battens go. Old walls are rarely square, so measure at the top and the bottom and use the smaller number.</li>
+<li>Add each window, door and outlet. Measure to the outside of the casing or cover plate, from the left corner and up from the floor.</li>
+<li>Choose a target gap. The calculator picks the number of battens whose gap comes closest, then makes every gap equal. To control the middle of the wall, choose to center a batten or a gap.</li>
+<li>Mark the wall from the left corner using the marking table. Mark every batten from the corner rather than from the previous batten, so small errors do not add up.</li>
+<li>Cut the pieces from the cut list. Battens that cross a window get a piece below and a piece above it.</li></ol>
+<h2>The spacing in one line</h2>
+<p>With a batten tight to each corner, the gap is the wall width minus the width of all battens, divided by the number of gaps: <strong>gap = (wall − battens × batten width) ÷ (battens − 1)</strong>. The <a href="/board-and-batten/board-and-batten-spacing/">spacing guide</a> explains the end-gap version, centering and a quick table for common walls.</p>
+<h2>Boards to buy</h2>
+<p>All the pieces are packed onto your board length, longest first, allowing 1/8 in for each saw cut. Top rails longer than a board are made from two boards joined over a stud. If you are buying for several projects or want to use mixed board lengths and offcuts, <a href="https://sashakud2222-creator.github.io/stickplan/">StickPlan</a> works out an optimized cut list from the lengths in this table.</p>
+<p>Prefer a half wall? Use the <a href="/board-and-batten/wainscoting-calculator/">wainscoting calculator</a>. For a grid of squares, use the <a href="/board-and-batten/square-grid-wall/">grid accent wall calculator</a>.</p></section>
+<section class="prose faq"><h2>Questions</h2><h3>How far apart should board and batten be?</h3><p>There is no fixed rule. On interior walls many people choose clear gaps somewhere between 12 and 24 inches. Smaller gaps look busier and need more boards. Pick a target and the calculator adjusts it so every gap on the wall is exactly the same.</p><h3>Is the gap measured between boards or center to center?</h3><p>The target gap is the clear space between two battens. The marking table gives the left edge, the center and the right edge of every batten, measured from the left corner, so you can mark whichever you prefer.</p><h3>What happens where a batten meets a window or door?</h3><p>The spacing runs across the whole wall as if the opening were not there, so the rhythm continues above and below it. Battens that cross an opening are cut into a piece below and a piece above. If a batten only partly overlaps the casing you get a warning, and you can change the gap or count to clear it.</p><h3>Can I plan a whole room?</h3><p>Yes. Add each wall with its own width, height and openings. The style, batten size and target gap are shared, so every wall gets the same look, and the shopping list totals the boards for all walls.</p><h3>Does it work in metric?</h3><p>Yes. Switch the units to millimeters. The marking table always shows both inches (to the nearest 1/16) and millimeters.</p></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <p>BattenPlan lays out board and batten, wainscoting and grid accent walls with even spacing around windows, doors and outlets. Free, no account. Everything is calculated in your browser.</p>
+  <p><a href="/board-and-batten/board-and-batten-spacing/">Spacing formula</a> · <a href="/board-and-batten/privacy/">Privacy</a></p>
+</div></footer>
+</body>
+</html>
