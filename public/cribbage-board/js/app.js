@@ -29,7 +29,8 @@ if (form) {
     const next = el.unit.value;
     if (next !== unit) for (const i of nums) {
       const v = parseNum(i.value);
-      if (Number.isFinite(v)) i.value = String(next === 'mm' ? +(v * IN).toFixed(2) : +(v / IN).toFixed(4));
+      // mm keeps 2 decimals, so inches snap back to the 1/64 they came from (1/8 in, not 0.1248)
+      if (Number.isFinite(v)) { const x = v / IN, k = Math.round(x * 64); i.value = String(next === 'mm' ? +(v * IN).toFixed(2) : Math.abs(x * 64 - k) < 0.02 ? k / 64 : +x.toFixed(4)); }
     }
     unit = next;
     for (const s of form.querySelectorAll('[data-u]')) s.textContent = unit;

@@ -98,7 +98,7 @@ if (form) {
     if (b.dataset.add) {
       const os = wall().openings, d = OPENING_DEFAULTS[b.dataset.add], wmm = parseLength(wall().width, st.unit), wd = parseLength(d.w, 'in');
       const conv = v => formatInput(parseLength(v, 'in'), st.unit);
-      os.push({ type: b.dataset.add, x: Number.isFinite(wmm) && wmm > wd ? formatInput(Math.round((wmm - wd) / 2), st.unit) : '0', w: conv(d.w), y: conv(d.y), h: conv(d.h) });
+      os.push({ type: b.dataset.add, x: Number.isFinite(wmm) && wmm > wd ? formatInput((wmm - wd) / 2, st.unit) : '0', w: conv(d.w), y: conv(d.y), h: conv(d.h) });
       sync(); render();
       $(`f-o${os.length - 1}-x`).focus();
     } else if (b.dataset.remove) {

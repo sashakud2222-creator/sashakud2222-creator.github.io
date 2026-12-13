@@ -22,6 +22,7 @@ function layout({ path, title, desc, body, app = false, jsonld }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'${GC ? ' https://gc.zgo.at' : ''}; style-src 'self'; connect-src 'self'${GC ? ' https://*.goatcounter.com' : ''}; img-src 'self' data:${GC ? ' https://*.goatcounter.com' : ''}">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
@@ -254,7 +255,7 @@ writeFileSync('public/404.html', based(layout({ path: '/404', title: 'Page not f
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 // Crawlers read robots.txt only at the host root, so it also points at a sitemap index of every live product.
 // Orchestrator: add a mount only once that product is live (same names as deploy/stage.py SITES).
-const LIVE_MOUNTS = ['stickplan', 'foldslip', 'stitchsum', 'golf-pairings', 'fabtemplates', 'board-and-batten', 'cribbage-board', 'gallery-wall'];
+const LIVE_MOUNTS = ['stickplan', 'foldslip', 'stitchsum', 'golf-pairings', 'fabtemplates', 'board-and-batten', 'cribbage-board', 'gallery-wall', 'shift-calendar'];
 const sitemaps = [`${SITE}/sitemap.xml`, ...(BASE ? [] : LIVE_MOUNTS.map(m => `${SITE}/${m}/sitemap.xml`))];
 writeFileSync('public/sitemap-index.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemaps.map(u => `  <sitemap><loc>${u}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 writeFileSync('public/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-index.xml\n`);

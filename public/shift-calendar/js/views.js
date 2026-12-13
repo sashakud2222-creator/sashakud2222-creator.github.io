@@ -38,7 +38,7 @@ export function legendHtml(pl, mode) {
   const crews = mode === 'mine' ? [pl.me] : pl.crews.map((_, i) => i);
   const codes = new Set(pl.crews.flatMap((c, i) => [...new Set(pl.cycle.replace(/-/g, ''))].map(ch => c.as || ch)));
   const items = crews.map(i => `<li><span class="sw c${i}">${pl.crews[i].id}</span>Crew ${pl.crews[i].id}${mode === 'mine' ? ' (you)' : ''}</li>`);
-  if (codes.has('D') || codes.has('W')) items.push(`<li><span class="sw c${pl.me}">${pl.crews[pl.me].id}</span>Light: ${codes.has('W') && codes.has('D') ? 'day or 24-hour' : codes.has('W') ? '24-hour' : 'day'} shift</li>`);
+  if (codes.has('D') || codes.has('W')) items.push(`<li><span class="sw c${pl.me}">${pl.crews[pl.me].id}</span>${codes.has('N') ? 'Light: ' : ''}${codes.has('W') && codes.has('D') ? 'day or 24-hour' : codes.has('W') ? '24-hour' : 'day'} shift</li>`);
   if (codes.has('N')) items.push(`<li><span class="sw c${pl.me} n">${pl.crews[pl.me].id}</span>Dark: night shift (on the date it starts)</li>`);
   if (pl.kelly) items.push(`<li><span class="sw c${pl.me} k">${pl.crews[pl.me].id}</span>Dashed: your Kelly day off</li>`);
   return `<ul class="legend">${items.join('')}</ul>`;

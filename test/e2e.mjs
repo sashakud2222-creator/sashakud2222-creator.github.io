@@ -30,8 +30,8 @@ const results = [];
 async function check(name, fn) {
   try { await fn(); results.push(['PASS', name]); } catch (e) { results.push(['FAIL', name, e.message.slice(0, 600)]); }
 }
-async function newPage(viewport = { width: 1440, height: 900 }) {
-  const ctx = await browser.newContext({ viewport });
+async function newPage(viewport = { width: 1440, height: 900 }, bypassCSP = false) { // bypassCSP only where the test injects axe or styles
+  const ctx = await browser.newContext({ viewport, bypassCSP });
   const page = await ctx.newPage();
   page.errors = [];
   page.on('pageerror', e => page.errors.push(e.message));
@@ -138,7 +138,7 @@ for (const [w, h] of [[360, 740], [390, 844], [768, 1024], [1440, 900], [812, 37
 }
 
 await check('200% text size: no horizontal overflow on home', async () => {
-  const page = await newPage({ width: 390, height: 844 });
+  const page = await newPage({ width: 390, height: 844 }, true);
   await page.goto(BASE + '/');
   await page.addStyleTag({ content: 'html{font-size:200%}' });
   await page.click('button.go');
@@ -168,7 +168,7 @@ await check(`all ${paths.length} sitemap pages: 200, one h1, canonical, descript
 });
 
 await check('axe: no serious/critical violations (home with schedule, mixed, chart, charts index)', async () => {
-  const page = await newPage({ width: 390, height: 844 });
+  const page = await newPage({ width: 390, height: 844 }, true);
   const found = [];
   for (const p of ['/', '/mixed-doubles-round-robin/', '/charts/10-players-2-courts/', '/charts/', '/how-it-works/']) {
     await page.goto(BASE + p);
@@ -294,7 +294,7 @@ await check('blocked storage, input validation, mixed group fairness', async () 
 });
 
 await check('200% text on narrow phones and landscape, including mixed & padel', async () => {
-  const page = await newPage();
+  const page = await newPage(undefined, true);
   for (const width of [320, 812]) {
     await page.setViewportSize({width, height: width === 320 ? 700 : 375});
     for (const p of ['/', '/mixed-doubles-round-robin/', '/padel-americano/', '/charts/16-players-4-courts/']) {

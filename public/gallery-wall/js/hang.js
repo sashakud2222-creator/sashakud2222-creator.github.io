@@ -318,7 +318,7 @@ export const calSvg = `<svg xmlns="http://www.w3.org/2000/svg" class="cal" width
 export const DROP_HINT = {
   wire: 'Top edge to the wire, pulled up taut.',
   sawtooth: 'Top edge to the teeth.',
-  drings: 'Top edge to the top of the rings.',
+  drings: 'Top edge to the inside top of the rings, pulled up.',
 };
 export const field = (name, label, value, hint, { len = true, opt = false, hide = false, cls = '' } = {}) => `<div class="f${cls ? ' ' + cls : ''}"${hide ? ' hidden' : ''}>
   <label for="f-${name}">${label}${len ? ' <span class="u" data-u>in</span>' : ''}</label>

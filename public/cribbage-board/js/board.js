@@ -4,7 +4,7 @@ export const IN = 25.4;
 export const PAPER = { letter: [215.9, 279.4, 'Letter'], a4: [210, 297, 'A4'] };
 export const MARGIN = 10, OVERLAP = 10, FOOT = 58, MAX_PAGES = 60;
 export const MIN_WEB = 0.8; // least wood between two holes (about 1/32 in)
-export const ROWS = { 2: '2 rows of 60 (out and back)', 3: '3 rows of 40 (S track)', 4: '4 rows of 30 (twice around)', 6: '6 rows of 20 (compact)' };
+export const ROWS = { 2: '2 rows of 60 (out and back)', 3: '3 rows of 40 (S track)', 4: '4 rows of 30 (U track)', 6: '6 rows of 20 (compact)' };
 export const DEFAULTS = { length: 14 * IN, width: 4 * IN, margin: 0.25 * IN, hole: 0.125 * IN, pitch: 0.1875 * IN, gap: 0.3125 * IN, row: 0.25 * IN, center: 0.5 * IN, tracks: 3, rows: 2, start: 2, game: 'track' };
 const r2 = v => Math.round(v * 100) / 100;
 

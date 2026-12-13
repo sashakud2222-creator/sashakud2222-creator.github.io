@@ -45,9 +45,9 @@ export const fmt = (mm, unit) => unit === 'in' ? inch16(mm) : mm0(mm);
 
 // mm -> text for an input box in `unit`: exact 1/16 fractions stay fractions, other inch values get 3 decimals.
 export function formatInput(mm, unit) {
-  if (unit === 'mm') return String(+mm.toFixed(1));
+  if (unit === 'mm') return String(+mm.toFixed(2));
   const v = mm / IN, n = Math.round(v * 16);
-  return Math.abs(v * 16 - n) < 1e-6 ? inch16(mm).slice(0, -1) : String(+v.toFixed(3));
+  return Math.abs(v * 16 - n) < 0.004 ? inch16(mm).slice(0, -1) : String(+v.toFixed(3)); // mm inputs keep 2 decimals, so 3/4 in comes back as 3/4, not 0.752
 }
 
 // ---------------------------------------------------------------- spacing
@@ -134,6 +134,9 @@ export function layout(s, wall) {
   const name = o => `${OPENING_NAMES[o.type]} ${ops.indexOf(o) + 1}`;
   const inY = (a, c) => ops.filter(o => o.y < c - EPS && o.y + o.h > a + EPS); // openings crossing a height band
   const fieldOps = inY(y0, y1);
+  ops.forEach((o, i) => ops.slice(i + 1).forEach(q => {
+    if (o.x < q.x + q.w - EPS && q.x < o.x + o.w - EPS && o.y < q.y + q.h - EPS && q.y < o.y + o.h - EPS) warnings.push(`${name(o)} overlaps ${name(q)}. Check their positions.`);
+  }));
 
   // vertical battens, cut around openings
   const battens = sp.xs.map((xl, i) => {
